@@ -7,19 +7,21 @@ public interface IWatcher
 }
 ```
 You can name it whatever you'd like. The invocation of the **_ExecuteAsync()_** method results in a single check on a selected resource (for example it may send the POST request to the API or run a SQL query on a database). All of the watchers are configurable (each watcher has its specific configuration) and all of them are a part of the Sentry that executes watcher checks in iterations (a single cycle that runs all of the configured watchers). 
-Here's the example configuration of the webiste, MSSQL and website watchers:
+Here's the example configuration of the website watcher, that will ping the _URL http://mywebsite.com_ and ensure that the response does include Location header.
 ```csharp
-var websiteWatcherConfiguration = WebsiteWatcherConfiguration
+var configuration = WebsiteWatcherConfiguration
     .Create("http://mywebsite.com")
     .EnsureThat(response => response.Headers.Location != null)
     .Build();
-var websiteWatcher = WebsiteWatcher.Create("My website watcher", websiteWatcherConfiguration);
- 
-var mssqlWatcherConfiguration = MsSqlWatcherConfiguration
+var websiteWatcher = WebsiteWatcher.Create("My website watcher", configuration);
+```
+
+
+```csharp
+var configuration = MsSqlWatcherConfiguration
     .Create(ConfigurationManager.ConnectionStrings["MyDatabase"].ConnectionString)
     .WithQuery("select * from users where id = @id", new Dictionary<string, object> {["id"] = 1 })
     .EnsureThat(users => users.Any(user => user.Name == "admin"))
     .Build();
-var mssqlWatcher = MsSqlWatcher.Create("My database watcher", mssqlWatcherConfiguration);
+var mssqlWatcher = MsSqlWatcher.Create("My database watcher", configuration);
 ```
-
