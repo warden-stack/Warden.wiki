@@ -1,1 +1,2 @@
-Welcome to the Sentry wiki!
+# Welcome to the Sentry wiki!
+Please get to know with the [watchers](https://github.com/spetz/Sentry/wiki/Watchers) first, and then proceed to the [Sentry](https://github.com/spetz/Sentry/wiki/Sentry) definition.
