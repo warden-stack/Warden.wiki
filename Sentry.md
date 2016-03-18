@@ -1,4 +1,4 @@
-Sentry instance is responsible for executing all of the configured watchers in a single iteration, that are a part of a loop (infinite by default, but it can be configured - both the interval which is 5 seconds by default, and the total number of iterations). It's defined via the following interface:
+**Sentry** instance is responsible for executing all of the configured **watchers** in a single **iteration**, that are a part of a loop (infinite by default, but it can be configured - both the interval which is 5 seconds by default, and the total number of iterations). It's defined via the following interface:
 ```csharp
 public interface ISentry
 {
@@ -7,7 +7,7 @@ public interface ISentry
     Task StopAsync();
 }
 ```
-It can be configured to accept the hooks (callbacks) both for Sentry and watchers events (such as completed iteration or when the particular watcher returns an error). The example configuration that makes use of 2 watchers (website and MSSQL) and has set a lot of useful hooks is presented below:
+It can be configured to accept the **hooks** (callbacks) both for **Sentry** and **watchers** events (such as completed iteration or when the particular **watcher** returns an error). The example configuration that makes use of 2 **watchers** (website and MSSQL) and has set a lot of useful hooks is presented below:
 ```csharp
 var sentryConfiguration = SentryConfiguration
     .Create()
@@ -36,7 +36,7 @@ var sentryConfiguration = SentryConfiguration
     .SetIterationDelay(TimeSpan.FromMinutes(1))
     .Build();   
 ```
-The Sentry (same like the watchers) can be also configured with lambda expression, like this:
+The **Sentry** (same like the watchers) can be also configured with lambda expression, like this:
 ```csharp
 var sentry = Sentry.Create(cfg =>
 {
@@ -44,7 +44,7 @@ var sentry = Sentry.Create(cfg =>
        .AddWatcher(mssqlWatcher);
 });
 ```
-Once the Sentry was configured, just start it, and it will do the rest.
+Once the **Sentry** has been configured, just start it, and it will do the rest.
 ```csharp
 await sentry.StartAsync();
 ```
