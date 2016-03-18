@@ -36,7 +36,7 @@ var sentryConfiguration = SentryConfiguration
     .SetIterationDelay(TimeSpan.FromMinutes(1))
     .Build();   
 ```
-The Sentry (and watchers as welL) can be also configured via a lambda expression, like this:
+The Sentry (same like the watchers) can be also configured with lambda expression, like this:
 ```csharp
 var sentry = Sentry.Create(cfg =>
 {
