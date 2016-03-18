@@ -6,7 +6,7 @@ public interface IWatcher
     Task<IWatcherCheckResult> ExecuteAsync();
 }
 ```
-It can have any name you'd like. The invocation of the **_ExecuteAsync()_** method results in a single check on a selected resource (for example it may send the POST request to the API or run a SQL query on a database). All of the watchers are configurable (each watcher has its specific configuration) and all of them are a part of the Sentry that executes watcher checks in iterations (a single cycle that runs all of the configured watchers). 
+You can name it whatever you'd like. The invocation of the **_ExecuteAsync()_** method results in a single check on a selected resource (for example it may send the POST request to the API or run a SQL query on a database). All of the watchers are configurable (each watcher has its specific configuration) and all of them are a part of the Sentry that executes watcher checks in iterations (a single cycle that runs all of the configured watchers). 
 Here's the example configuration of the webiste, MSSQL and website watchers:
 ```csharp
 var websiteWatcherConfiguration = WebsiteWatcherConfiguration
@@ -22,3 +22,4 @@ var mssqlWatcherConfiguration = MsSqlWatcherConfiguration
     .Build();
 var mssqlWatcher = MsSqlWatcher.Create("My database watcher", mssqlWatcherConfiguration);
 ```
+
