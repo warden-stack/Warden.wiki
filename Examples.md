@@ -1,1 +1,1 @@
-In order to play with the **examples** (currently the Console Application and the Windows Service built as the Console Application using the Topshelf library are available), please clone the **[repository](https://github.com/spetz/sentry)**.
+In order to play with the **examples** (currently available are the Console Application and the Windows Service built with the [Topshelf](http://topshelf-project.com/) library), please clone the **[repository](https://github.com/spetz/sentry)**.
