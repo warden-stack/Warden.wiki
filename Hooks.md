@@ -1,3 +1,3 @@
 **Hooks** are basically a callbacks that are being invoked by the specific actions, both by the [Sentry](https://github.com/spetz/Sentry/wiki/Sentry) and the [Watchers](https://github.com/spetz/Sentry/wiki/Watchers).
-By using the **hooks** you are able to collect a lot of informative data and get instantly nofitied e.g. when an error occures, so that you may alert the system administrator that some particular resource has just become unavailable or collect the custom metrics. 
+By using the **hooks** you are able to collect a lot of informative data and get instantly nofitied e.g. when an error occurs, so that you may for example notify the system administrator that some particular resource has just become unavailable or collect the custom metrics. 
 More info about the **hooks** will be posted soon.
