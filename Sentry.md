@@ -7,7 +7,7 @@ public interface ISentry
     Task StopAsync();
 }
 ```
-It can be configured to accept the **hooks** (callbacks) both for **Sentry** and **watchers** events (such as completed iteration or when the particular **watcher** returns an error). The example configuration that makes use of 2 **watchers** (website and MSSQL) and has set a lot of useful hooks is presented below:
+It can be configured to accept the **[hooks](https://github.com/spetz/Sentry/wiki/Hooks)** (callbacks) both for **Sentry** and **watchers** events (such as completed iteration or when the particular **watcher** returns an error). The example configuration that makes use of 2 **watchers** (website and MSSQL) and has set a lot of useful hooks is presented below:
 ```csharp
 var sentryConfiguration = SentryConfiguration
     .Create()
