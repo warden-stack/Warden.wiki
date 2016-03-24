@@ -1,4 +1,4 @@
-**Sentry** instance is responsible for executing all of the configured [watchers](https://github.com/spetz/Sentry/wiki/Watchers) in a single **iteration**, that are a part of a loop (infinite by default, but it can be configured - both the interval which is 5 seconds by default, and the total number of iterations). It's defined via the following interface:
+**Sentry** instance is responsible for executing all of the configured **[watchers](https://github.com/spetz/Sentry/wiki/Watchers)** in a single **iteration**, that are a part of a loop (infinite by default, but it can be configured - both the interval which is 5 seconds by default, and the total number of iterations). It's defined via the following interface:
 ```csharp
 public interface ISentry
 {
