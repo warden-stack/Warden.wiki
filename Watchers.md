@@ -1,4 +1,4 @@
-**Watcher** is responsible for performing the check on the given resource (e.g. API or database). There are many different **watchers** such as: MSSQL, MongoDB, API, website; and each one of them does implement the same interface:
+**Watcher** is responsible for performing the check on the given resource (e.g. API or database). There are many different **watchers** such as: [API](https://github.com/spetz/Sentry/wiki/Watcher-type-API), [MongoDB](https://github.com/spetz/Sentry/wiki/Watcher-type-MongoDB), [MSSQL](https://github.com/spetz/Sentry/wiki/Watcher-type-MSSQL), [website](https://github.com/spetz/Sentry/wiki/Watcher-type-Website); and each one of them does implement the same interface:
 ```csharp
 public interface IWatcher
 {
