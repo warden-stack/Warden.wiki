@@ -63,7 +63,7 @@ public interface IWatcherCheck
     Type WatcherType { get; }
 }
 ```
-Contains the specified watcher name and it's type. Used only by the *OnStart()* and *OnStartAsync()* which allows to identify which watcher is about to perform the check.
+*IWatcherCheck* contains the specified watcher name and it's type. Used only by the *OnStart()* and *OnStartAsync()* which allows to identify which watcher is about to perform the check.
 
 ```csharp
 public interface IValidatable
@@ -71,7 +71,7 @@ public interface IValidatable
     bool IsValid { get; }
 }
 ```
-A common interface with a single property determing the success of an operation.
+*IValidatable* is a common interface with a single property determing the success of an operation.
 
 ```csharp
 public interface ITimestampable
@@ -82,7 +82,7 @@ public interface ITimestampable
 }
 ```
 
-A common interface containing the dates and times of the watcher check execution. By default all the UTC is being used, but it's possible to configure the custom *DateTime* provider.
+*ITimestampable* is a common interface containing the dates and times of the watcher check execution. By default the UTC format is being used, but it's possible to configure the custom *DateTime* provider.
 
 ```csharp
 public interface IWatcherCheckResult : IValidatable, IWatcherCheck
@@ -91,7 +91,7 @@ public interface IWatcherCheckResult : IValidatable, IWatcherCheck
 }
 ```
 
-Holds the information about the watcher check result. That interface is implemented by specific watchers, which allows to pass the custom data. It's a part of the interface defined below, which is used by most of the watcher hooks.
+*IWatcherCheckResult* holds the information about the watcher check result. That interface is implemented by specific watchers, which allows to pass the custom data. It's a part of the interface defined below, which is used by most of the watcher hooks.
 
 ```csharp
 public interface ISentryCheckResult : IValidatable, ITimestampable
@@ -100,4 +100,6 @@ public interface ISentryCheckResult : IValidatable, ITimestampable
 }
 ```
 
-Holds the specific *IWatcherCheckResult* type and also the dates and times at which the watcher check has been executed. This interface is used by most of the hooks, such as: *OnSuccess()*, *OnSuccessAsync()*, *OnFirstSuccess()*, *OnFirstSuccessAsync()*, *OnFailure()*, *OnFailureAsync()*, *OnFirstFailure()*, *OnFirstFailureAsync()*, *OnCompleted()*, *OnCompletedAsync()*. Please note that when a failure occurs, some of the specific informations included in the *IWatcherCheckResult* may not be available e.g. the *HttpResponseMessage* in the website watcher if there was a timeout while making a request to the given URL.
+*ISentryCheckResult* contains the specific *IWatcherCheckResult* type and also the dates and times at which the watcher check has been executed. This interface is used by most of the hooks, such as: *OnSuccess()*, *OnSuccessAsync()*, *OnFirstSuccess()*, *OnFirstSuccessAsync()*, *OnFailure()*, *OnFailureAsync()*, *OnFirstFailure()*, *OnFirstFailureAsync()*, *OnCompleted()* and *OnCompletedAsync()*. Please note that when a failure occurs, some of the specific informations included in the *IWatcherCheckResult* may not be available e.g. the *HttpResponseMessage* in the website watcher if there was a timeout while making a request to the given URL.
+
+Remaining hooks: *OnError()*, *OnErrorAsync()*, *OnFirstError()* and *OnFirstSuccessError()* return a well known *Exception*.
