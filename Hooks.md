@@ -19,3 +19,32 @@ Below is the list of **hooks** available for the watchers:
  * **OnErrorAsync()**- invoked when the *ExecuteAsync()* threw an exception.
  * **OnFirstError()** - invoked when the *ExecuteAsync()* threw an exception for the first time after the previous check either succeeded or not.
  * **OnFirstErrorAsync()** - invoked when the *ExecuteAsync()* threw an exception for the first time after the previous check either succeeded or not.
+
+Configuring hooks for the watchers can be done in two ways - **you can set the custom hooks for the specific watcher and/or the global, default hooks that will be common for all of the watchers**. Please note that if you specify both, the global hooks and custom hooks e.g. OnStart() common for all of the watchers, and OnStart() as a separate configuration for a specific watcher, this particular watcher will have two OnStart() hooks defined that will be invoked respectively.
+
+Configuring the watcher hooks is done via the SentryConfiguration:
+
+```csharp
+var configuration = SentryConfiguration
+    .Create()
+    .AddWatcher(apiWatcher)
+    .AddWatcher(mssqlWatcher)
+    .AddWatcher(mongoDbWatcher)
+    .AddWatcher(websiteWatcher, hooks =>
+    {
+        hooks.OnStartAsync(check => WebsiteHookOnStartAsync(check));
+        hooks.OnFailureAsync(result => WebsiteHookOnFailureAsync(result));
+        hooks.OnSuccessAsync(result => WebsiteHookOnSuccessAsync(result));
+        hooks.OnCompletedAsync(result => WebsiteHookOnCompletedAsync(result));
+    })
+    .SetGlobalWatcherHooks(hooks =>
+    {
+        hooks.OnStart(check => GlobalHookOnStart(check));
+        hooks.OnFailure(result => GlobalHookOnFailure(result));
+        hooks.OnSuccess(result => GlobalHookOnSuccess(result));
+        hooks.OnCompleted(result => GlobalHookOnCompleted(result));
+        hooks.OnError(exception => Logger.Error(exception));
+    })
+    .Build();
+```
+In the example above, the website watcher will have it's own specific hooks, but also will inherit the common hooks configured with the *SetGlobalWatcherHooks()*.
