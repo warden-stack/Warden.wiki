@@ -19,5 +19,6 @@ var configuration = WebWatcherConfiguration
     })
     .EnsureThat(response => response.Headers.Location != null)
     .Build();
+
 var apiWatcher = WebWatcher.Create("API watcher", configuration );
 ```
