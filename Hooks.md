@@ -91,7 +91,7 @@ public interface IWatcherCheckResult : IValidatable, IWatcherCheck
 }
 ```
 
-*IWatcherCheckResult* holds the information about the watcher check result. That interface is implemented by specific watchers, which allows to pass the custom data. It's a part of the interface defined below, which is used by most of the watcher hooks. **When you receive an instance of this object, you may cast it to the watcher's specific type such as the *WebsiteWatcherCheckResult*, *ApiWatcherCheckResult* etc.** - these types typically contain a much more useful data that is limited to the particular type of the watcher.
+*IWatcherCheckResult* holds the information about the watcher check result. That interface is implemented by specific watchers, which allows to pass the custom data. It's a part of the interface defined below, which is used by most of the watcher hooks. **When you receive an instance of this object, you may cast it to the watcher's specific type such as the *WebWatcherCheckResult*, *MssqlWatcherCheckResult* etc.** - these types typically contain a much more useful data that is limited to the particular type of the watcher.
 
 ```csharp
 public interface ISentryCheckResult : IValidatable, ITimestampable
