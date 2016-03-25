@@ -12,12 +12,12 @@ var websiteWatcher = WebWatcher.Create("Website watcher", configuration);
 Example of an API monitoring.
 ```csharp
 var configuration = WebWatcherConfiguration
-    .Create("http://my-api.com", HttpRequest.Post("users", new {name = "test"}))
-    .WithHeaders(new Dictionary<string, string>
-    {
-        ["Authorization"] = "Token MyBase64EncodedString",
-    })
-    .EnsureThat(response => response.Headers.Location != null)
+    .Create("http://my-api.com", HttpRequest.Post("users", new {name = "test"},
+        headers: new Dictionary<string, string>
+        {
+            ["Authorization"] = "Token MyBase64EncodedString",
+        }))
+    .EnsureThat(response => response.Headers.Any())
     .Build();
 
 var apiWatcher = WebWatcher.Create("API watcher", configuration );
