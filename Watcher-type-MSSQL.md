@@ -20,3 +20,14 @@ var configuration = MsSqlWatcherConfiguration
     .Build();
 var mssqlWatcher = MsSqlWatcher.Create("My database watcher", configuration);
 ```
+
+### Custom interfaces:
+```csharp
+public interface IMsSql
+{
+    Task<IEnumerable<dynamic>> QueryAsync(IDbConnection connection, string query,
+        IDictionary<string, object> parameters, TimeSpan? timeout = null);
+}
+```
+
+**IMsSql** is responsible for executing the query on a databse. It can be configured via the *WithMsSqlServiceProvider()* method. By default it is based on the Dapper.
