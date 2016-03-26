@@ -20,3 +20,27 @@ var configuration = MongoDbWatcherConfiguration
     .Build();
 var mongoDbWatcher = MongoDbWatcher.Create("My MongoDB watcher", configuration);
 ```
+
+### Custom interfaces:
+```csharp
+public interface IMongoDbConnection
+{
+    string Database { get; }
+    string ConnectionString { get; }
+    TimeSpan Timeout { get; }
+    Task<IMongoDb> GetDatabaseAsync();
+}
+```
+
+**IMongoDbConnection** is responsible for making a connection to the database. It can be configured via the *WithConnectionProvider()* method. By default it is based on the MongoDB Driver.
+
+```csharp
+public interface IMongoDb
+{
+    Task<IEnumerable<dynamic>> QueryAsync(IMongoDbConnection connection, string collection, string query);
+}
+```
+
+**IMongoDb** is responsible for executing the query on a databse. It can be configured via the *WithDatabaseProvider()* method. By default it is based on the MongoDB Driver.
+
+Please note that either *WithConnectionProvider()* or *WithDatabaseProvider()* methods can be used to achieve the same goal, which is getting the *IMongoDb* instance. 
