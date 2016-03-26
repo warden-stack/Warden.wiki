@@ -33,3 +33,13 @@ var configuration = WebWatcherConfiguration
 
 var apiWatcher = WebWatcher.Create("API watcher", configuration );
 ```
+
+### Custom interfaces:
+```csharp
+public interface IHttpService
+{
+    Task<IHttpResponse> ExecuteAsync(string baseUrl, IHttpRequest request, TimeSpan? timeout = null);
+}
+```
+
+**IHttpService** is responsible for making an HTTP request. It can be configured via the *WithHttpServiceProvider()* method. By default it is based on the HttpClient.
