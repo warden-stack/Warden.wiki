@@ -9,7 +9,7 @@
  - **WithConnectionProvider()** - provide a  custom *IMongoDbConnection* which is responsible for making a connection to the database. 
  - **WithDatabaseProvider()** - provide a  custom *IMongoDb* which is responsible for executing a query on a database. 
 
-**MongoDbWatcher** can be configured by using the **MongoDbWatcherWatcherConfiguration** class or via the lambda expression passed in a specialized constructor.
+**MongoDbWatcher** can be configured by using the **MongoDbWatcherWatcherConfiguration** class or via the lambda expression passed in a specialized constructor. 
 Please note that either *WithConnectionProvider()* or *WithDatabaseProvider()* methods can be used to achieve the same goal, which is getting the *IMongoDb* instance. 
 
 Example of an MongoDB monitoring.
