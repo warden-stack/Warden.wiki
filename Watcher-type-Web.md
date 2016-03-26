@@ -1,4 +1,4 @@
-**WebWatcher** can be used either for simple website monitoring, or more advanced API monitoring. 
+**WebWatcher** can be used either for simple website monitoring or more advanced API monitoring. 
 
 ### Configuration:
 
