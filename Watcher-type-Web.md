@@ -1,4 +1,15 @@
-**WebWatcher** can be used either for simple website monitoring, or more advanced API monitoring. More info will be posted soon.
+**WebWatcher** can be used either for simple website monitoring, or more advanced API monitoring. 
+
+### Configuration:
+
+ - **WithRequest()** - sets the specific *IHttpRequest* type (GET, POST, PUT, DELETE), can be also configured via constructor.
+ - **WithTimeout()** - timeout after which the invalid result will be returned.
+ - **EnsureThat()** - predicate containing a received *IHttpResponse* that has to be met in order to return a valid result.
+ - **EnsureThatAsync()** - async predicate containing a received *IHttpResponse* that has to be met in order to return a valid result.
+ - **SkipStatusCodeValidation()** - return a valid result even if the *HttpStatusCode* is not valid (e.g. 400 Bad Request).
+ - **WithHttpServiceProvider()** - provide a  custom *IHttpService* which is responsible for making a request (HttpClient is being used by default).
+
+**WebWatcher** can be configured by using the **WebWatcherConfiguration** class or via the lambda expression passed in a specialized constructor.
 
 Example of a website monitoring.
 ```csharp
