@@ -21,6 +21,17 @@ var configuration = MsSqlWatcherConfiguration
 var mssqlWatcher = MsSqlWatcher.Create("My database watcher", configuration);
 ```
 
+### Check result type:
+**MsSqlWatcher** provides a custom **MsSqlWatcherCheckResult ** type which contains additional values.
+
+```csharp
+public class MsSqlWatcherCheckResult : WatcherCheckResult
+{
+    public string ConnectionString { get; }
+    public string Query { get; }
+    public IEnumerable<dynamic> QueryResult { get; }
+}
+```
 ### Custom interfaces:
 ```csharp
 public interface IMsSql
