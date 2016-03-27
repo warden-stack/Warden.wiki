@@ -35,6 +35,7 @@ var apiWatcher = WebWatcher.Create("API watcher", configuration );
 ```
 
 ### Check result type:
+**WebWatcher** provides a custom **WebWatcherCheckResult** type which contains additional values.
 
 ```csharp
 public class WebWatcherCheckResult : WatcherCheckResult
@@ -44,8 +45,6 @@ public class WebWatcherCheckResult : WatcherCheckResult
     public IHttpResponse Response { get; }
 }
 ```
-
-**WebWatcher** provides a custom *WebWatcherCheckResult* type which contains additional values.
 
 ### Custom interfaces:
 ```csharp
