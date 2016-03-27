@@ -1,5 +1,5 @@
 **Hooks** are basically a callbacks that are being invoked by the specific actions, both by the **[Sentry](https://github.com/spetz/Sentry/wiki/Sentry)** and the **[Watchers](https://github.com/spetz/Sentry/wiki/Watchers)**.
-By using the **hooks** you are able to collect a lot of informative data and get instantly nofitied e.g. when an error occurs, so that you may for example notify the system administrator that some particular resource has just become unavailable or collect the custom metrics. 
+By using the **hooks** you are able to collect a lot of informative data and get instantly notified e.g. when an error occurs, so that you may for example notify the system administrator that some particular resource has just become unavailable or collect the custom metrics. 
 
 ### Watcher hooks list:
 
@@ -149,7 +149,7 @@ public interface ISentryIteration : IValidatable, ITimestampable
     IEnumerable<ISentryCheckResult> Results { get; }
 }
 ```
-*ISentryIteration* has the number (ordinal) of the executed iteration (e.g. 1,2,3 ... N) and the collection of the *ISentryCheckResult*. For example, let's say you have added 3 watchers, this list will then contain 3 elements.  
+*ISentryIteration* has the number (ordinal) of the executed iteration (e.g. 1,2,3 ... N) and the collection of the *ISentryCheckResult*. For example, let's say you have added 3 watchers this list will then contain 3 elements.  
 You may use that single hook to gather all of the watcher check results at once, validate if they are successful or not and then perform some action based on that information. This interface is used only by the *OnIterationCompleted()* and *OnIterationCompletedAsync()* hooks.
 
 The following hooks do not return anything: *OnStart()*, *OnStartAsync()*, *OnPause()*, *OnPauseAsync()*, *OnStop()*, *OnStopAsync()*. 
