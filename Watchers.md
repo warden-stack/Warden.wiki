@@ -16,7 +16,7 @@ Although the ***IWatcher*** should be managed by the ***Sentry*** instance, it i
  All of the **watchers** are configurable by using the specialized configuration classes. The convention for the watcher configuration class is: ***{watcher_name}Configuration***. For instance the ***WebWatcher*** will have the configuration class called the ***WebWatcherConfiguration***.
 Configuration classes follow the builder pattern and provide a fluent API. Once the configuration has been completed, it's required to invoke the ***Build()*** method, in order to get the instance of the configuration object. 
 
-Here's the example configuration of the API **watcher**, that will send a POST to the URL: _http://my-api.com/users_ and ensure that the response does include the Location header.
+Here's the example configuration of the API **watcher**, that will send a POST to the URL: *http://my-api.com/users* and ensure that the response does include the Location header.
 ```csharp
 var configuration = WebWatcherConfiguration
     .Create("http://my-api.com", HttpRequest.Post("users", new { name = "test" },
