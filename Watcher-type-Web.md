@@ -34,7 +34,53 @@ var configuration = WebWatcherConfiguration
 var apiWatcher = WebWatcher.Create("API watcher", configuration );
 ```
 
+### Check result type:
+
+```csharp
+public class WebWatcherCheckResult : WatcherCheckResult
+{
+    public Uri Uri { get; }
+    public IHttpRequest Request { get; }
+    public IHttpResponse Response { get; }
+}
+```
+
+**WebWatcher** provides a custom *WebWatcherCheckResult* type which contains additional values.
+
 ### Custom interfaces:
+```csharp
+public enum HttpMethod
+{
+    Get = 1,
+    Put = 2,
+    Post = 3,
+    Delete = 4
+}
+
+public interface IHttpRequest
+{
+    HttpMethod Method { get; }
+    string Endpoint { get; }
+    object Data { get; }
+    IDictionary<string, string> Headers { get; }
+}
+```
+
+**IHttpRequest** represents the HTTP request that has method type,  endpoint (e.g. "/users" or an empty one if only the base URL is being used), headers, and data object if it's required either for POST or PUT operation.
+
+```csharp
+public interface IHttpResponse
+{
+    HttpStatusCode StatusCode { get; }
+    bool IsValid { get; }
+    string ReasonPhrase { get; }
+    IDictionary<string, string> Headers { get; }
+    string Data { get; }
+}
+```
+
+**IHttpResponse** is defined as the response returned by the web server, which contains basic fields such as *StatusCode* or *ReasonPhrase*. If the response has a body (e.g. JSON object), it will be serialized as a string to the *Data* property.
+
 ```csharp
 public interface IHttpService
 {
