@@ -41,4 +41,4 @@ public interface IMsSql
 }
 ```
 
-**IMsSql** is responsible for executing the query on a databse. It can be configured via the *WithMsSqlServiceProvider()* method. By default it is based on the Dapper.
+**IMsSql** is responsible for executing the query on a databse. It can be configured via the *WithMsSqlServiceProvider()* method. By default it is based on the **[Dapper](https://github.com/StackExchange/dapper-dot-net)**.
