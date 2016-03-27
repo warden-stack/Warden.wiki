@@ -23,6 +23,19 @@ var configuration = MongoDbWatcherConfiguration
 var mongoDbWatcher = MongoDbWatcher.Create("My MongoDB watcher", configuration);
 ```
 
+### Check result type:
+**MongoDbWatcher** provides a custom **MongoDbWatcherCheckResult** type which contains additional values.
+
+```csharp
+public class MongoDbWatcherCheckResult : WatcherCheckResult
+{
+    public string Database { get; }
+    public string ConnectionString { get; }
+    public string Query { get; }
+    public IEnumerable<dynamic> QueryResult { get; }
+}
+```
+
 ### Custom interfaces:
 ```csharp
 public interface IMongoDbConnection
@@ -43,4 +56,4 @@ public interface IMongoDb
 }
 ```
 
-**IMongoDb** is responsible for executing the query on a databse. It can be configured via the *WithDatabaseProvider()* method. By default it is based on the MongoDB Driver.
+**IMongoDb** is responsible for executing the query on a databse. It can be configured via the *WithDatabaseProvider()* method. By default it is based on the **[MongoDB Driver](https://docs.mongodb.org/ecosystem/drivers/csharp/)**.
