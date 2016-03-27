@@ -87,4 +87,4 @@ public interface IHttpService
 }
 ```
 
-**IHttpService** is responsible for making an HTTP request. It can be configured via the *WithHttpServiceProvider()* method. By default it is based on the HttpClient.
+**IHttpService** is responsible for making an HTTP request. It can be configured via the *WithHttpServiceProvider()* method. By default it is based on the *HttpClient*.
