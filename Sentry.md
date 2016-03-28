@@ -1,4 +1,4 @@
-**Sentry** instance is responsible for invoking it's specifiic hooks and all of the configured **[watchers](https://github.com/spetz/Sentry/wiki/Watchers)** in an **iterations**.  **Iteration** is a single cycle during which all of the ***watchers*** are being executed, defined hooks will be invoked etc.  **Sentry** is defined via the following interface:
+**Sentry** instance is responsible for invoking it's specifiic hooks and all of the configured **[watchers](https://github.com/spetz/Sentry/wiki/Watchers)** in an **iterations**.  **Iteration** is a single cycle during which all of the **watchers** are being executed, defined hooks will be invoked etc.  **Sentry** is defined via the following interface:
 ```csharp
 public interface ISentry
 {
