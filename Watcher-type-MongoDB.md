@@ -52,7 +52,7 @@ public interface IMongoDbConnection
 ```csharp
 public interface IMongoDb
 {
-    Task<IEnumerable<dynamic>> QueryAsync(IMongoDbConnection connection, string collection, string query);
+    Task<IEnumerable<dynamic>> QueryAsync(string collection, string query);
 }
 ```
 
