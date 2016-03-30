@@ -13,7 +13,7 @@
 
 Please note that either *WithConnectionProvider()* or *WithDatabaseProvider()* methods can be used to achieve the same goal, which is getting the *IMongoDb* instance. 
 
-Example of an MongoDB monitoring.
+Example of a MongoDB monitoring.
 ```csharp
 var configuration = MongoDbWatcherConfiguration
     .Create("MyDatabase", "mongodb://localhost:27017", timeout: TimeSpan.FromSeconds(3))
@@ -47,7 +47,7 @@ public interface IMongoDbConnection
 }
 ```
 
-**IMongoDbConnection** is responsible for making a connection to the database. It can be configured via the *WithConnectionProvider()* method. By default it is based on the MongoDB Driver.
+**IMongoDbConnection** is responsible for making a connection to the database. It can be configured via the *WithConnectionProvider()* method. By default it is based on the **[MongoDB Driver](https://docs.mongodb.org/ecosystem/drivers/csharp/)**.
 
 ```csharp
 public interface IMongoDb
