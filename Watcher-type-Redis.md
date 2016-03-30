@@ -1,2 +1,57 @@
 **RedisWatcher** can be used either for simple database monitoring (e.g. checking if a connection can be made) or more advanced one which may include running a specialized query.
 
+### Configuration:
+
+ - **WithQuery()** - executes the specified query on a selected database.
+ - **WithTimeout()** - timeout after which the invalid result will be returned.
+ - **EnsureThat()** - predicate containing a received query result of type *IEnumerable<dynamic>* that has to be met in order to return a valid result.
+ - **EnsureThatAsync()** - async  - predicate containing a received query result of type *IEnumerable<dynamic>* that has to be met in order to return a valid result
+ - **WithConnectionProvider()** - provide a  custom *IRedisConnection* which is responsible for making a connection to the database. 
+ - **WithDatabaseProvider()** - provide a  custom *IRedis* which is responsible for executing a query on a database. 
+
+Please note that either *WithConnectionProvider()* or *WithDatabaseProvider()* methods can be used to achieve the same goal, which is getting the *IRedis* instance. 
+
+Example of a Redis monitoring.
+```csharp
+var configuration = RedisWatcherConfiguration
+    .Create(1, "localhost")
+    .WithQuery("get test")
+    .EnsureThat(results => results.Any(x => x == "test-value"))
+    .Build();
+var redisWatcher = RedisWatcher.Create("Redis watcher", configuration);
+```
+
+### Check result type:
+**RedisWatcher** provides a custom **RedisWatcherCheckResult** type which contains additional values.
+
+```csharp
+public class RedisWatcherCheckResult: WatcherCheckResult
+{
+    public int Database { get; }
+    public string ConnectionString { get; }
+    public string Query { get; }
+    public IEnumerable<dynamic> QueryResult { get; }
+}
+```
+
+### Custom interfaces:
+```csharp
+public interface IRedisConnection
+{
+    string ConnectionString { get; }
+    TimeSpan Timeout { get; }
+    Task<IRedis> GetDatabaseAsync(int database);
+}
+```
+
+**IRedisConnection** is responsible for making a connection to the database. It can be configured via the *WithConnectionProvider()* method. By default it is based on the **[StackExchange.Redis](https://github.com/StackExchange/StackExchange.Redis)**.
+
+
+```csharp
+public interface IRedis
+{
+    Task<IEnumerable<dynamic>> QueryAsync(string query);
+}
+```
+
+**IRedis** is responsible for executing the query on a databse. It can be configured via the *WithDatabaseProvider()* method. By default it is based on the **[StackExchange.Redis](https://github.com/StackExchange/StackExchange.Redis)**.
