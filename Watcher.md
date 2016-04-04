@@ -21,7 +21,7 @@ Although the ***IWatcher*** should be managed by the ***Warden*** instance, it i
 
 ### Configuration:
  
- All of the **watchers** are configurable by using the specialized configuration classes. The convention for the watcher configuration class is: ***{watcher_name}Configuration***. For instance the ***WebWatcher*** will have the configuration class called the ***WebWatcherConfiguration***.
+ All of the **watchers** are configurable by using the specialized configuration classes. The convention for the watcher configuration class is ***{watcher_name}Configuration***. For instance, the ***WebWatcher*** will have the configuration class called the ***WebWatcherConfiguration***.
 Configuration classes follow the builder pattern and provide a fluent API. Once the configuration has been completed, it's required to invoke the ***Build()*** method, in order to get the instance of the configuration object. 
 
 Here's the example configuration of the API **watcher**, that will send a POST to the URL: _http://my-api.com/users_ and ensure that the response does include the Location header.
@@ -53,9 +53,9 @@ var apiWatcher = WebWatcher.Create("My API watcher", "http://my-api.com",
     });	
 ```
 
-In order to learn more about configuring the hooks, please navigate to the **[hooks](https://github.com/spetz/warden/wiki/Hooks)** page. Hooks (callbacks) are quite useful pattern, that will allow you to intercept all of the required events and data.  **Configuring the hooks for the watcher is done via the Warden instance**.
+In order to learn more about configuring the hooks, please navigate to the **[hooks](https://github.com/spetz/warden/wiki/Hooks)** page. Hooks (callbacks) are a quite useful pattern, that will allow you to intercept all of the required events and data.  **Configuring the hooks for the watcher is done via the Warden instance**.
 
 ### Reusing watchers:
 
-Even though it is not possible to configure a single watcher in a way that it behaves differently depending on some specific rules or does multiple checks at once (e.g. the single instance of a WebWatcher that would ping 10 different websites), it is recommended to create a multiple instances of the same watcher type, and then add all of them to the Warden instance to achieve such goal. **For example, you can create 10 different instances (configured independetly) of the WebWatcher, that will perform different tasks.**
+Even though it is not possible to configure a single watcher in a way that it behaves differently depending on some specific rules or does multiple checks at once (e.g. the single instance of a WebWatcher that would ping 10 different websites), it is recommended to create a multiple instances of the same watcher type, and then add all of them to the Warden instance to achieve such goal. **For example, you can create 10 different instances (configured independently) of the WebWatcher, that will perform different tasks.**
  
