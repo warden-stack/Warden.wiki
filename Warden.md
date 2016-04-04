@@ -26,7 +26,7 @@ public interface IWarden
  - **SetIterationProcessor()** - allows to provide a custom *IIterationProcessor*.
  - **SetCustomDateTimeProvider()** - allows to configure a custom provider for the *DateTime* (UTC by default).
 
-Similiar to the watchers, ***Warden*** can be configured by passing the ***WardenConfiguration*** instance or using the lambda expression.
+Similar to the watchers, ***Warden*** can be configured by passing the ***WardenConfiguration*** instance or using the lambda expression.
 
 The example configuration that makes use of two **watchers** (Web and MSSQL) and has set a lot of the useful hooks is presented below:
 ```csharp
