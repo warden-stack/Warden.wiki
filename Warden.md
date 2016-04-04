@@ -1,4 +1,4 @@
-**Warden** instance is responsible for invoking it's specifiic hooks and all of the configured **[watchers](https://github.com/spetz/Warden/wiki/Watchers)** in an **iterations**.  **Iteration** is a single cycle during which all of the **watchers** are being executed, defined hooks will be invoked etc.  **Warden** is defined via the following interface:
+**Warden** instance is responsible for invoking it's specific hooks and all of the configured **[watchers](https://github.com/spetz/Warden/wiki/Watcher)** in an **iterations**.  **Iteration** is a single cycle during which all of the **watchers** are being executed, defined hooks will be invoked etc.  **Warden** is defined via the following interface:
 ```csharp
 public interface IWarden
 {
@@ -8,7 +8,7 @@ public interface IWarden
 }
 ```
 
- - **StartAsync()** - starts the Warden which includes e.g. running iterations in a loop (infinite by default, but it can be configured - both the interval which is 5 seconds by default, and the total number of iterations).
+ - **StartAsync()** - starts the Warden which includes e.g. running iterations in a loop (infinite by default, but it can be configured - both the interval which is 5 seconds by default and the total number of iterations).
  - **PauseAsync()** - pauses the Warden, until it is resumed again by *StartAsync()*. Does not reset the current iteration number (ordinal).
  - **StopAsync()** - stops the Warden, until it is resumed again by *StartAsync()*. Does reset the current iteration number (ordinal) back to 1.
 
@@ -79,4 +79,4 @@ public interface IIterationProcessor
 }
 ```
 
-***IIterationProcessor*** is responsible for executing all of the configured watchers and theirs hooks in a cycle called the iteration. It is possible to provide the custom ***IIterationProcessor*** by passing it's instance to the *SetIterationProcessor()* method during the **Warden** configuration. The ***IWardenIteration*** has been described in the **[hooks](https://github.com/spetz/Warden/wiki/Hooks)** page at the very bottom under the *Consuming the Warden hooks data* section.
+***IIterationProcessor*** is responsible for executing all of the configured watchers and theirs hooks in a cycle called the iteration. It is possible to provide the custom ***IIterationProcessor*** by passing its instance to the *SetIterationProcessor()* method during the **Warden** configuration. The ***IWardenIteration*** has been described in the **[hooks](https://github.com/spetz/Warden/wiki/Hooks)** page at the very bottom under the *Consuming the Warden hooks data* section.
