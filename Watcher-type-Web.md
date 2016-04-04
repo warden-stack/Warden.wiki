@@ -11,7 +11,7 @@
 
 **WebWatcher** can be configured by using the **WebWatcherConfiguration** class or via the lambda expression passed in a specialized constructor.
 
-Example of a website monitoring.
+An example of a website monitoring:
 ```csharp
 var configuration = WebWatcherConfiguration
     .Create("http://httpstat.us/200")
@@ -20,7 +20,7 @@ var configuration = WebWatcherConfiguration
 var websiteWatcher = WebWatcher.Create("Website watcher", configuration);
 ```
 
-Example of an API monitoring.
+An example of an API monitoring:
 ```csharp
 var configuration = WebWatcherConfiguration
     .Create("http://my-api.com", HttpRequest.Post("users", new {name = "test"},
@@ -65,7 +65,7 @@ public interface IHttpRequest
 }
 ```
 
-**IHttpRequest** represents the HTTP request that has method type,  endpoint (e.g. "/users" or an empty one if only the base URL is being used), headers, and data object if it's required either for POST or PUT operation.
+**IHttpRequest** represents the HTTP request that has method type,  endpoint (e.g. "/users" or an empty one if only the base URL is being used), headers and data object if it's required either for POST or PUT operation.
 
 ```csharp
 public interface IHttpResponse
