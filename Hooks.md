@@ -1,5 +1,5 @@
-**Hooks** are basically a callbacks that are being invoked by the specific actions, both by the **[Warden](https://github.com/spetz/warden/wiki/Warden)** and the **[Watchers](https://github.com/spetz/warden/wiki/Watchers)**.
-By using the **hooks** you are able to collect a lot of informative data and get instantly notified e.g. when an error occurs, so that you may for example notify the system administrator that some particular resource has just become unavailable or collect the custom metrics. 
+**Hooks** are basically callbacks that are being invoked by the specific actions, both by the **[Warden](https://github.com/spetz/warden/wiki/Warden)** and the **[watchers](https://github.com/spetz/warden/wiki/watcher)**.
+By using the **hooks** you are able to collect a lot of informative data and get instantly notified e.g. when an error occurs so that you may, for example, notify the system administrator that some particular resource has just become unavailable or collect the custom metrics. 
 
 ### Watcher hooks list:
 
