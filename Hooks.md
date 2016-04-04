@@ -97,10 +97,11 @@ public interface IWatcherCheckResult : IValidatable, IWatcherCheck
 public interface IWardenCheckResult : IValidatable, ITimestampable
 {
     IWatcherCheckResult WatcherCheckResult { get; }
+    Exception Exception { get; }
 }
 ```
 
-*IWardenCheckResult* contains the specific *IWatcherCheckResult* type and also the dates and times at which the watcher check has been executed. This interface is used by most of the hooks, such as: *OnSuccess()*, *OnSuccessAsync()*, *OnFirstSuccess()*, *OnFirstSuccessAsync()*, *OnFailure()*, *OnFailureAsync()*, *OnFirstFailure()*, *OnFirstFailureAsync()*, *OnCompleted()* and *OnCompletedAsync()*. **Please note that when a failure occurs, some of the specific informations included in the *IWatcherCheckResult* may not be available** e.g. the *HttpResponseMessage* in the website watcher if there was a timeout while making a request to the given URL.
+*IWardenCheckResult* contains the specific *IWatcherCheckResult* type and also the dates and times at which the watcher check has been executed. If an exception occurred during the execution of the watcher check, it will be stored in the *Exception* property. This interface is used by most of the hooks, such as: *OnSuccess()*, *OnSuccessAsync()*, *OnFirstSuccess()*, *OnFirstSuccessAsync()*, *OnFailure()*, *OnFailureAsync()*, *OnFirstFailure()*, *OnFirstFailureAsync()*, *OnCompleted()* and *OnCompletedAsync()*. **Please note that when a failure occurs, some of the specific informations included in the *IWatcherCheckResult* may not be available** e.g. the *HttpResponseMessage* in the website watcher if there was a timeout while making a request to the given URL.
 
 Remaining hooks: *OnError()*, *OnErrorAsync()*, *OnFirstError()* and *OnFirstSuccessError()* return a well known *Exception*.
 
