@@ -7,7 +7,7 @@
  - **EnsureThat()** - predicate containing a received query result of type *IEnumerable<dynamic>* that has to be met in order to return a valid result.
  - **EnsureThatAsync()** - async  - predicate containing a received query result of type *IEnumerable<dynamic>* that has to be met in order to return a valid result
  - **WithConnectionProvider()** - provide a  custom *IRedisConnection* which is responsible for making a connection to the database. 
- - **WithDatabaseProvider()** - provide a  custom *IRedis* which is responsible for executing a query on a database. 
+ - **WithRedisProvider()** - provide a  custom *IRedis* which is responsible for executing a query on a database. 
 
 Please note that either *WithConnectionProvider()* or *WithDatabaseProvider()* methods can be used to achieve the same goal, which is getting the *IRedis* instance. 
 
@@ -19,7 +19,26 @@ var configuration = RedisWatcherConfiguration
     .EnsureThat(results => results.Any(x => x == "test-value"))
     .Build();
 var redisWatcher = RedisWatcher.Create("Redis watcher", configuration);
+
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddWatcher(redisWatcher )
+    //Configure other watchers, hooks etc.
 ```
+
+Example of adding the watcher directly to the **Warden** via one of the extension methods:
+```csharp
+var wardenConfiguration  = WardenConfiguration
+    .Create()
+    .AddRedisWatcher("localhost", 1, cfg =>
+    {
+        cfg.WithQuery("get test")
+           .EnsureThat(results => results.Any(x => x == "test-value"));
+    })
+    //Configure other watchers, hooks etc.
+```
+
+Please note that you may either use the lambda expression for configuring the watcher or pass the configuration instance directly. You may also configure the **hooks** by using another lambda expression available in the extension methods.
 
 ### Check result type:
 **RedisWatcher** provides a custom **RedisWatcherCheckResult** type which contains additional values.
@@ -54,4 +73,4 @@ public interface IRedis
 }
 ```
 
-**IRedis** is responsible for executing the query on a databse. It can be configured via the *WithDatabaseProvider()* method. By default it is based on the **[StackExchange.Redis](https://github.com/StackExchange/StackExchange.Redis)**.
+**IRedis** is responsible for executing the query on a database. It can be configured via the *WithRedisProvider()* method. By default, it is based on the **[StackExchange.Redis](https://github.com/StackExchange/StackExchange.Redis)**.
