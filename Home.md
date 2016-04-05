@@ -13,12 +13,12 @@ To start with, first, take a look at the **[watchers](https://github.com/spetz/w
 
 ### Installation:
 
-Available as a [NuGet package](https://www.nuget.org/packages/Warden/). 
+Available as a **[NuGet package](https://www.nuget.org/packages/Warden/)**. 
 ```
 Install-Package Warden -Pre
 ```
 
-**Watchers** and **integrations** are available as a separate NuGet packages listed [here](https://www.nuget.org/profiles/Spetz).
+**Watchers** and **integrations** are available as a separate _NuGet packages_ listed **[here](https://www.nuget.org/profiles/Spetz)**.
 
 ### Examples
 
