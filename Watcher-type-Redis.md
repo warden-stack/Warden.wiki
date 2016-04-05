@@ -11,7 +11,7 @@
 
 Please note that either *WithConnectionProvider()* or *WithDatabaseProvider()* methods can be used to achieve the same goal, which is getting the *IRedis* instance. 
 
-An example of a Redis monitoring:
+Example of configuring the watcher via provided configuration class:
 ```csharp
 var configuration = RedisWatcherConfiguration
     .Create(1, "localhost")
