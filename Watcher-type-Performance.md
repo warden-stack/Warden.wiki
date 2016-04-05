@@ -1,5 +1,12 @@
 **PerformanceWatcher** can be used for CPU and RAM monitoring.
 
+### Installation:
+
+Available as a [NuGet package](https://www.nuget.org/packages/Warden.Watchers.Performance). 
+```
+Install-Package Warden.Watchers.Performance -Pre
+```
+
 ### Configuration:
 
  - **EnsureThat()** - predicate containing a received *ResourceUsage* that has to be met in order to return a valid result.
