@@ -2,7 +2,7 @@
 
 ### Installation:
 
-Available as a [NuGet package.](https://www.nuget.org/packages/Warden.Watchers.MongoDb). 
+Available as a [NuGet package](https://www.nuget.org/packages/Warden.Watchers.MongoDb). 
 ```
 Install-Package Warden.Watchers.MongoDb -Pre
 ```
