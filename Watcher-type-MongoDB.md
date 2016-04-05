@@ -40,7 +40,7 @@ var wardenConfiguration = WardenConfiguration
     //Configure other watchers, hooks etc.
 ```
 
-Please note that you may either use the lambda expression for configuring the watcher or pass the configuration instance directly. You may also configure the **hooks** using another lambda expression.
+Please note that you may either use the lambda expression for configuring the watcher or pass the configuration instance directly. You may also configure the **hooks** by using another lambda expression available in the extension methods.
 
 ### Check result type:
 **MongoDbWatcher** provides a custom **MongoDbWatcherCheckResult** type which contains additional values.
