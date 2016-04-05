@@ -15,7 +15,8 @@ public interface IWatcher
     Task<IWatcherCheckResult> ExecuteAsync();
 }
 ```
-***IWatcher*** can be named whatever you'd like, basically, any name that is a meaningful one should be a good choice. You can also leave the name empty and the default one will be used (which is the "{Type} Watcher"). 
+***IWatcher*** can be named whatever you'd like, basically, any name that is a meaningful one should be a good choice. You can also leave the name empty and the default one will be used, which is the "{Type} Watcher". 
+
 As for the ***IWatcherCheckResult*** interface, please navigate to the **[hooks](https://github.com/spetz/Warden/wiki/Hooks)** page, and scroll down to the ***Consuming the watcher hooks data*** section, where you can read more about making use of this result type.
 
 The invocation of the ***ExecuteAsync()*** method results in a single check on a selected resource (for example it may send the POST request to the API or run a SQL query on a database).  
