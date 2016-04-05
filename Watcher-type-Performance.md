@@ -36,7 +36,7 @@ var wardenConfiguration = WardenConfiguration
 Please note that you may either use the lambda expression for configuring the watcher or pass the configuration instance directly. You may also configure the **hooks** by using another lambda expression available in the extension methods.
 
 ### Check result type:
-**MsSqlWatcher** provides a custom **MsSqlWatcherCheckResult ** type which contains additional values.
+**PerformanceWatcher** provides a custom **PerformanceWatcherCheckResult** type which contains additional values.
 
 ```csharp
 public class PerformanceWatcherCheckResult : WatcherCheckResult
