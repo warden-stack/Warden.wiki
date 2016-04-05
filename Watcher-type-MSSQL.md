@@ -7,7 +7,7 @@
  - **EnsureThat()** - predicate containing a received query result of type *IEnumerable<dynamic>* that has to be met in order to return a valid result.
  - **EnsureThatAsync()** - async  - predicate containing a received query result of type *IEnumerable<dynamic>* that has to be met in order to return a valid result
  - **WithConnectionProvider()** - provide a  custom *IDbConnection* which is responsible for making a connection to the database.
- - **WithMsSqlServiceProvider()** - provide a  custom *IMsSql* which is responsible for executing a query on a database based on the *IDbConnection*.
+ - **WithMsSqlProvider()** - provide a  custom *IMsSql* which is responsible for executing a query on a database based on the *IDbConnection*.
 
 **MsSqlWatcher** can be configured by using the **MsSqlWatcherWatcherConfiguration** class or via the lambda expression passed to a specialized constructor.
 
@@ -60,4 +60,4 @@ public interface IMsSql
 }
 ```
 
-**IMsSql** is responsible for executing the query on a databse. It can be configured via the *WithMsSqlServiceProvider()* method. By default it is based on the **[Dapper](https://github.com/StackExchange/dapper-dot-net)**.
+**IMsSql** is responsible for executing the query on a databse. It can be configured via the *WithMsSqlProvider()* method. By default it is based on the **[Dapper](https://github.com/StackExchange/dapper-dot-net)**.
