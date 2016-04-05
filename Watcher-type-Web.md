@@ -2,7 +2,7 @@
 
 ### Installation:
 
-Available as a [NuGet package](https://www.nuget.org/packages/Warden.Watchers.Web). 
+Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Watchers.Web)**. 
 ```
 Install-Package Warden.Watchers.Web -Pre
 ```
