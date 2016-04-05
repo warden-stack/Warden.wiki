@@ -15,7 +15,8 @@ public interface IWatcher
     Task<IWatcherCheckResult> ExecuteAsync();
 }
 ```
-***IWatcher*** can be named whatever you'd like, basically any name that is a meaningful one should be a good choice. As for the ***IWatcherCheckResult*** interface, please navigate to the **[hooks](https://github.com/spetz/Warden/wiki/Hooks)** page, and scroll down to the ***Consuming the watcher hooks data*** section, where you can read more about making use of this result type.
+***IWatcher*** can be named whatever you'd like, basically, any name that is a meaningful one should be a good choice. You can also leave the name empty and the default one will be used (which is the "{Type} Watcher"). 
+As for the ***IWatcherCheckResult*** interface, please navigate to the **[hooks](https://github.com/spetz/Warden/wiki/Hooks)** page, and scroll down to the ***Consuming the watcher hooks data*** section, where you can read more about making use of this result type.
 
 The invocation of the ***ExecuteAsync()*** method results in a single check on a selected resource (for example it may send the POST request to the API or run a SQL query on a database).  
 Although the ***IWatcher*** should be managed by the ***Warden*** instance, it is possible to create a new instance of the particular ***IWatcher*** and directly invoke the ***ExecuteAsync()*** to perform a check. The main difference is that you will have no access to any **hooks** and will have to manually handle the ***WatcherException*** if such occurs.
