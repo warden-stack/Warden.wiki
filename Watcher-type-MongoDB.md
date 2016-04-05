@@ -23,7 +23,7 @@ var configuration = MongoDbWatcherConfiguration
 var mongoDbWatcher = MongoDbWatcher.Create("My MongoDB watcher", configuration);
 ```
 
-Example of adding the watcher directly to the Warden via one of the many available extension methods:
+Example of adding the watcher directly to the **Warden** via one of the extension methods:
 ```csharp
 var configuration = WardenConfiguration
     .Create()
