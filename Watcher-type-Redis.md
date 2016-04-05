@@ -2,7 +2,7 @@
 
 ### Installation:
 
-Available as a [NuGet package](https://www.nuget.org/packages/Warden.Watchers.Redis). 
+Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Watchers.Redis)**. 
 ```
 Install-Package Warden.Watchers.Redis -Pre
 ```
