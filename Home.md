@@ -18,8 +18,7 @@ Available as a [NuGet package](https://www.nuget.org/packages/Warden/).
 Install-Package Warden -Pre
 ```
 
-**Watchers** and **integrations** are available as a separate NuGet packages, listed [here](https://www.nuget.org/profiles/Spetz).
-
+**Watchers** and **integrations** are available as a separate NuGet packages listed [here](https://www.nuget.org/profiles/Spetz).
 
 ### Examples
 
