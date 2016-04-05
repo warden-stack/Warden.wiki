@@ -12,6 +12,13 @@ public interface IWarden
  - **PauseAsync()** - pauses the Warden, until it is resumed again by *StartAsync()*. Does not reset the current iteration number (ordinal).
  - **StopAsync()** - stops the Warden, until it is resumed again by *StartAsync()*. Does reset the current iteration number (ordinal) back to 1.
 
+### Installation:
+
+Available as a [NuGet package](https://www.nuget.org/packages/Warden). 
+```
+Install-Package Warden -Pre
+```
+
 ### Configuration:
 
 **Warden** can be configured to accept the **hooks** (callbacks) both for the **Warden** and **watchers** events (such as completed iteration or when the particular **watcher** returns an error). To learn more about hooks, please navigate to the **[hooks](https://github.com/spetz/warden/wiki/Hooks)** page. The **WardenConfiguration** exposes the following methods:
