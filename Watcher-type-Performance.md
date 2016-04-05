@@ -2,7 +2,7 @@
 
 ### Installation:
 
-Available as a [NuGet package](https://www.nuget.org/packages/Warden.Watchers.Performance). 
+Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Watchers.Performance)**. 
 ```
 Install-Package Warden.Watchers.Performance -Pre
 ```
