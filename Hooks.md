@@ -22,7 +22,9 @@ By using the **hooks** you are able to collect a lot of informative data and get
 
 ### Watcher hooks configuration
 
-Configuring hooks for the watchers can be done in two ways - **you can set the custom hooks for the specific watcher and/or the global, default hooks that will be common for all of the watchers**. Please note that if you specify both, the global hooks and custom hooks e.g. OnStart() common for all of the watchers, and OnStart() as a separate configuration for a specific watcher, this particular watcher will have two OnStart() hooks defined that will be invoked respectively.
+Configuring hooks for the watchers can be done in two ways - **you can set the custom hooks for the specific watcher and/or the global, default hooks that will be common for all of the watchers**. On top of that, you may use the **aggregated hooks** that will be called once the iteration has completed and will contain all of the watcher results stored in a collection (the only hooks that are not available here are OnStart() and OnStartAsync()).
+
+Please note that if you specify both, the global hooks and custom hooks e.g. OnStart() common for all of the watchers, and OnStart() as a separate configuration for a specific watcher, this particular watcher will have two OnStart() hooks defined that will be invoked respectively.
 
 Configuring the watcher hooks is done via the WardenConfiguration:
 
@@ -47,10 +49,31 @@ var configuration = WardenConfiguration
         hooks.OnCompleted(result => GlobalHookOnCompleted(result));
         hooks.OnError(exception => Logger.Error(exception));
     })
+    .SetAggregatedWatcherHooks(hooks =>
+    {
+        hooks.OnFirstSuccessAsync(results => AggregatedHookOnFirstSuccessAsync(check));
+        hooks.OnFirstSuccessAsync(results => AggregatedHookOnFirstFailureAsync(result));
+    })
     .Build();
 ```
-In the example above, the website watcher will have it's own specific hooks, but also will inherit the common hooks configured with the *SetGlobalWatcherHooks()*.
+In the example above, the website watcher will have it's own specific hooks, but also will inherit the common hooks configured with the *SetGlobalWatcherHooks()*. The **aggregated hooks** will be called once the iteration has completed and will containt all of the watcher results stored in a collection.
 
+
+### Hooks and integrations
+
+Each hook configuration via the lambda expression contains the additional overload that has the _integrations_ provider.
+To find out more about integrations, please click [here](https://github.com/spetz/Warden/wiki/Integration).
+An example of using the [SendGrid](https://github.com/spetz/Warden/wiki/Integration-with-SendGrid) integration while configuring the hooks may look like this:
+
+```csharp
+.SetAggregatedWatcherHooks((hooks, integrations) =>
+{
+    hooks.OnFirstFailureAsync(results => 
+            integrations.SendGrid().SendEmailAsync("Monitoring errors have occured."))
+         .OnFirstSuccessAsync(results => 
+            integrations.SendGrid().SendEmailAsync("Everything is up and running again!"));
+})	
+```
 
 ### Consuming the watcher hooks data
 
