@@ -11,6 +11,8 @@ public interface IIntegration
 }
 ```
 
+### Configuration:
+
 Integrations are registered and resolved by the **integrator**:
 
 ```csharp
@@ -30,7 +32,7 @@ var wardenConfiguration = WardenConfiguration
     //Configure watchers, hooks etc.
 ```
 
-To register an integration, make a new instance of the particular _IIntegration_ and add it to the **Warden**:
+To register an integration, make a new instance of it and add it to the **Warden**:
 
 ```csharp
 var wardenConfiguration = WardenConfiguration
@@ -72,3 +74,6 @@ var wardenConfiguration = WardenConfiguration
     //Configure watchers, hooks etc..
 ```
 
+### Custom integrations:
+
+In order to provide a custom integration implement the mentioned marker interface _IIntegration_ and add a new instance of your integration to the **Warden** by using the _AddIntegration()_.
