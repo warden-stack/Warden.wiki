@@ -13,7 +13,7 @@
 
 Please note that either *WithConnectionProvider()* or *WithDatabaseProvider()* methods can be used to achieve the same goal, which is getting the *IMongoDb* instance. 
 
-Example of a MongoDB monitoring.
+Example of configuring the watcher via provided configuration class:
 ```csharp
 var configuration = MongoDbWatcherConfiguration
     .Create("MyDatabase", "mongodb://localhost:27017", timeout: TimeSpan.FromSeconds(3))
@@ -22,6 +22,20 @@ var configuration = MongoDbWatcherConfiguration
     .Build();
 var mongoDbWatcher = MongoDbWatcher.Create("My MongoDB watcher", configuration);
 ```
+
+Example of adding the watcher directly to the Warden via one of the many available extension methods:
+```csharp
+var configuration = WardenConfiguration
+    .Create()
+    .AddMongoDbWatcher("mongodb://localhost:27017", "MyDatabase", cfg =>
+    {
+        cfg.WithQuery("Users", "{\"name\": \"admin\"}")
+           .EnsureThat(users => users.Any(user => user.role == "admin"));
+    }, timeout: TimeSpan.FromSeconds(3))
+    //Configure other watchers, hooks etc.
+```
+
+Please note that you may either use the lambda expression for configuring the watcher or pass the configuration instance directly. 
 
 ### Check result type:
 **MongoDbWatcher** provides a custom **MongoDbWatcherCheckResult** type which contains additional values.
