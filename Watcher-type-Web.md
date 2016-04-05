@@ -1,5 +1,12 @@
 **WebWatcher** can be used either for simple website monitoring or more advanced API monitoring. 
 
+### Installation:
+
+Available as a [NuGet package](https://www.nuget.org/packages/Warden.Watchers.Web). 
+```
+Install-Package Warden.Watchers.Web -Pre
+```
+
 ### Configuration:
 
  - **WithRequest()** - sets the specific *IHttpRequest* type (GET, POST, PUT, DELETE), can be also configured via constructor.
