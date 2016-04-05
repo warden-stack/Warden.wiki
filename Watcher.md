@@ -41,7 +41,7 @@ var apiWatcher = WebWatcher.Create("My API watcher", configuration);
 Watchers can be also configured by using the lambda - it is not required then (actually it is not possible) to invoke the ***Build()*** method, as it will be done under the hood.
 Configuring a watcher via the lambda expression may look like this:
 
-In addition to that, all of the watchers can be added directly to the **Warden** by using the specialized extension 
+In addition to that, all of the watchers can be added directly to the **Warden** by using the specialized extensions. 
 An example of such configuration may look like this:
 
 ```csharp
