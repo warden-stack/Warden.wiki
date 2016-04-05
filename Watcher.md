@@ -38,21 +38,26 @@ var configuration = WebWatcherConfiguration
 var apiWatcher = WebWatcher.Create("My API watcher", configuration);
 ```
 
-
 Watchers can be also configured by using the lambda - it is not required then (actually it is not possible) to invoke the ***Build()*** method, as it will be done under the hood.
 Configuring a watcher via the lambda expression may look like this:
 
+In addition to that, all of the watchers can be added directly to the **Warden** by using the specialized extension 
+An example of such configuration may look like this:
+
 ```csharp
-var apiWatcher = WebWatcher.Create("My API watcher", "http://my-api.com",
-    HttpRequest.Post("users", new {name = "test"}, headers: new Dictionary<string, string>
-    {
-        ["Authorization"] = "Token MyBase64EncodedString",
-    }),
-    cfg =>
-    {
-        cfg.EnsureThat(response => response.Headers.Any(header => header.Key == "Location"))
-    });	
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddWebWatcher("http://my-api.com", HttpRequest.Post("users", new {name = "test"},
+        headers: new Dictionary<string, string>
+        {
+            ["Authorization"] = "Token MyBase64EncodedString",
+        }), 
+        cfg => cfg.EnsureThat(response => response.Headers.Any())
+    )
+    //Configure other watchers, hooks etc.
 ```
+
+Please note that you may either use the lambda expression for configuring the watcher or pass the configuration instance directly. You may also configure the hooks by using another lambda expression available in the extension methods.
 
 In order to learn more about configuring the hooks, please navigate to the **[hooks](https://github.com/spetz/warden/wiki/Hooks)** page. Hooks (callbacks) are a quite useful pattern, that will allow you to intercept all of the required events and data.  **Configuring the hooks for the watcher is done via the Warden instance**.
 
