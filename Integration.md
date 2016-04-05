@@ -76,4 +76,4 @@ var wardenConfiguration = WardenConfiguration
 
 ### Custom integrations:
 
-In order to provide a custom integration implement the mentioned marker interface _IIntegration_ and add a new instance of your integration to the **Warden** by using the _AddIntegration()_.
+In order to provide a custom integration implement the mentioned marker interface _IIntegration_ and add a new instance of your integration to the **Warden** by using the _AddIntegration()_. You can also create an extension method for both registering and resolving the custom integration, which will fit nicely to the already provided fluent API.
