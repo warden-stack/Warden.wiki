@@ -7,3 +7,37 @@ Available as a [NuGet package](https://www.nuget.org/packages/Warden.Integration
 ```
 Install-Package Warden.Integrations.SendGrid -Pre
 ```
+
+### Configuration:
+
+ - **WithDefaultSubject()** - default subject of the email message
+ - **WithDefaultMessage()** - default body of the email message.
+ - **WithDefaultReceivers()** - default receiver(s) email address(es).
+ - **WithDefaultTemplateId()** - default template id of the transactional templatet
+ - **WithDefaultTemplateParameters()** - default parameters of the transactional template. 
+ - **WithHtmlBody()** - flag determining whether the message body should be of HTML type.
+
+**SendGridIntegration** can be configured by using the **SendGridIntegrationConfiguration** class or via the lambda expression passed to a specialized constructor. 
+
+### Registration:
+
+In order to register and resolve **SendGridIntegration** make use of the available extension methods while configuring the **Warden**:
+
+```csharp
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .IntegrateWithSendGrid("api-key", "noreply@system.com", cfg =>
+    {
+        cfg.WithDefaultSubject("Monitoring status")
+           .WithDefaultReceivers("admin@system.com");
+    })
+    .SetGlobalWatcherHooks((hooks, integrations) =>
+    {
+        hooks.OnStart(check => GlobalHookOnStart(check))
+             .OnFailure(result => integrations.SendGrid().SendEmailAsync("Monitoring errors have occured."))
+    })
+    //Configure watchers, hooks etc..
+```
+
+You may either use the API key or credentials (username and password). The last required parameter is the default sender email address e.g. _noreply@system.com_.
+
