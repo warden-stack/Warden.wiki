@@ -8,7 +8,7 @@ The main purpose of the **Warden** is to provide an easy, yet customizable way t
 
 **Warden** makes use of the asynchronous methods. It does not possess any external reference or dependency. Each watcher is an independent package that can be easily configured and plugged in and is built on top of the common _**IWatcher**_ interface that exposes a single method. It's quite easy to build a custom watcher if you feel a need to attach your own specific logic for some resource. 
 
-To start with, first, take a look at the **[watchers](https://github.com/spetz/warden/wiki/Watcher)**, next learn more about the **[Hooks](https://github.com/spetz/Warden/wiki/Hooks)** and finally proceed to the **[Warden](https://github.com/spetz/Warden/wiki/Warden)** itself.
+To start with, first, take a look at the **[watchers](https://github.com/spetz/warden/wiki/Watcher)**, next learn more about the **[hooks](https://github.com/spetz/Warden/wiki/Hooks)** and **[integrations](https://github.com/spetz/Warden/wiki/integration)** and finally proceed to the **[Warden](https://github.com/spetz/Warden/wiki/Warden)** itself.
 
 
 ### Installation:
