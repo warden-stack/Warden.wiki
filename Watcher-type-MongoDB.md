@@ -1,5 +1,12 @@
 **MongoDbWatcher** can be used either for simple database monitoring (e.g. checking if a connection can be made) or more advanced one which may include running a specialized query.
 
+### Installation:
+
+Available as a [NuGet package.](https://www.nuget.org/packages/Warden.Watchers.MongoDb). 
+```
+Install-Package Warden.Watchers.MongoDb -Pre
+```
+
 ### Configuration:
 
  - **WithQuery()** - executes the specified query on a selected database.
