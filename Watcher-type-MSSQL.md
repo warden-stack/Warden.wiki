@@ -9,17 +9,36 @@
  - **WithConnectionProvider()** - provide a  custom *IDbConnection* which is responsible for making a connection to the database.
  - **WithMsSqlServiceProvider()** - provide a  custom *IMsSql* which is responsible for executing a query on a database based on the *IDbConnection*.
 
-**MsSqlWatcher** can be configured by using the **MsSqlWatcherWatcherConfiguration** class or via the lambda expression passed in a specialized constructor.
+**MsSqlWatcher** can be configured by using the **MsSqlWatcherWatcherConfiguration** class or via the lambda expression passed to a specialized constructor.
 
-Example of an MSSQL monitoring.
+Example of configuring the watcher via provided configuration class:
 ```csharp
 var configuration = MsSqlWatcherConfiguration
     .Create(@"Data Source=.\sqlexpress;Initial Catalog=MyDatabase;Integrated Security=True")
     .WithQuery("select * from users where id = @id", new Dictionary<string, object> {["id"] = 1 })
     .EnsureThat(users => users.Any(user => user.Name == "admin"))
     .Build();
-var mssqlWatcher = MsSqlWatcher.Create("My database watcher", configuration);
+var mssqlWatcher = MsSqlWatcher.Create("My MSSQL watcher", configuration);
+
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddWatcher(mssqlWatcher)
+    //Configure other watchers, hooks etc.
 ```
+
+Example of adding the watcher directly to the **Warden** via one of the extension methods:
+```csharp
+var wardenConfiguration  = WardenConfiguration
+    .Create()
+    .AddMsSqlWatcher(@"Data Source=.\sqlexpress;Initial Catalog=MyDatabase;Integrated Security=True", cfg =>
+    {
+        cfg.WithQuery("select * from users where id = @id", new Dictionary<string, object> {["id"] = 1})
+            .EnsureThat(users => users.Any(user => user.Name == "admin"));
+    })
+    //Configure other watchers, hooks etc.
+```
+
+Please note that you may either use the lambda expression for configuring the watcher or pass the configuration instance directly. You may also configure the **hooks** by using another lambda expression available in the extension methods.
 
 ### Check result type:
 **MsSqlWatcher** provides a custom **MsSqlWatcherCheckResult ** type which contains additional values.
