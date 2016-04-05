@@ -21,11 +21,16 @@ var configuration = MongoDbWatcherConfiguration
     .EnsureThat(users => users.Any(user => user.role == "admin"))
     .Build();
 var mongoDbWatcher = MongoDbWatcher.Create("My MongoDB watcher", configuration);
+
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddWatcher(mongoDbWatcher)
+    //Configure other watchers, hooks etc.
 ```
 
 Example of adding the watcher directly to the **Warden** via one of the extension methods:
 ```csharp
-var configuration = WardenConfiguration
+var wardenConfiguration = WardenConfiguration
     .Create()
     .AddMongoDbWatcher("mongodb://localhost:27017", "MyDatabase", cfg =>
     {
