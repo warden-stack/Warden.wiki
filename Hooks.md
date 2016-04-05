@@ -62,8 +62,8 @@ In the example above, the website watcher will have it's own specific hooks, but
 ### Hooks and integrations
 
 Each hook configuration via the lambda expression contains the additional overload that has the _integrations_ provider.
-To find out more about integrations, please click [here](https://github.com/spetz/Warden/wiki/Integration).
-An example of using the [SendGrid](https://github.com/spetz/Warden/wiki/Integration-with-SendGrid) integration while configuring the hooks may look like this:
+To find out more about integrations, please click **[here](https://github.com/spetz/Warden/wiki/Integration)**.
+An example of using the **[SendGrid](https://github.com/spetz/Warden/wiki/Integration-with-SendGrid)** integration while configuring the aggregated hooks may look like this:
 
 ```csharp
 .SetAggregatedWatcherHooks((hooks, integrations) =>
