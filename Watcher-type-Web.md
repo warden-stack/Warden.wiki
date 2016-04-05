@@ -9,20 +9,18 @@
  - **SkipStatusCodeValidation()** - return a valid result even if the *HttpStatusCode* is not valid (e.g. 400 Bad Request).
  - **WithHttpServiceProvider()** - provide a  custom *IHttpService* which is responsible for making a request (HttpClient is being used by default).
 
-**WebWatcher** can be configured by using the **WebWatcherConfiguration** class or via the lambda expression passed in a specialized constructor.
+**WebWatcher** can be configured by using the **WebWatcherConfiguration** class or via the lambda expression passed to a specialized constructor.
 
-An example of a website monitoring:
+Example of configuring the watcher via provided configuration class:
 ```csharp
-var configuration = WebWatcherConfiguration
+//Website monitoring
+var websiteConfiguration = WebWatcherConfiguration
     .Create("http://httpstat.us/200")
     .Build();
+var websiteWatcher = WebWatcher.Create("Website watcher", websiteConfiguration);
 
-var websiteWatcher = WebWatcher.Create("Website watcher", configuration);
-```
-
-An example of an API monitoring:
-```csharp
-var configuration = WebWatcherConfiguration
+//API monitoring
+var apiConfiguration = WebWatcherConfiguration
     .Create("http://my-api.com", HttpRequest.Post("users", new {name = "test"},
         headers: new Dictionary<string, string>
         {
@@ -30,9 +28,31 @@ var configuration = WebWatcherConfiguration
         }))
     .EnsureThat(response => response.Headers.Any())
     .Build();
+var apiWatcher = WebWatcher.Create("API watcher", apiConfiguration);
 
-var apiWatcher = WebWatcher.Create("API watcher", configuration );
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddWatcher(websiteWatcher)
+    .AddWatcher(apiWatcher)
+    //Configure other watchers, hooks etc.
 ```
+
+Example of adding the watcher directly to the **Warden** via one of the extension methods:
+```csharp
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddWebWatcher("http://httpstat.us/200")
+    .AddWebWatcher("http://my-api.com", HttpRequest.Post("users", new {name = "test"},
+        headers: new Dictionary<string, string>
+        {
+            ["Authorization"] = "Token MyBase64EncodedString",
+        }), 
+        cfg => cfg.EnsureThat(response => response.Headers.Any())
+    )
+    //Configure other watchers, hooks etc.
+```
+
+Please note that you may either use the lambda expression for configuring the watcher or pass the configuration instance directly. You may also configure the **hooks** by using another lambda expression available in the extension methods.
 
 ### Check result type:
 **WebWatcher** provides a custom **WebWatcherCheckResult** type which contains additional values.
