@@ -33,7 +33,7 @@ var wardenConfiguration  = WardenConfiguration
     .AddMsSqlWatcher(@"Data Source=.\sqlexpress;Initial Catalog=MyDatabase;Integrated Security=True", cfg =>
     {
         cfg.WithQuery("select * from users where id = @id", new Dictionary<string, object> {["id"] = 1})
-            .EnsureThat(users => users.Any(user => user.Name == "admin"));
+           .EnsureThat(users => users.Any(user => user.Name == "admin"));
     })
     //Configure other watchers, hooks etc.
 ```
