@@ -1,1 +1,36 @@
 **PerformanceWatcher** can be used for CPU and RAM monitoring.
+
+### Configuration:
+
+ - **EnsureThat()** - predicate containing a received *ResourceUsage* that has to be met in order to return a valid result.
+ - **EnsureThatAsync()** - async predicate containing a received *ResourceUsage* that has to be met in order to return a valid result.
+ - **WithPerformanceProvider()** - provide a  custom *IPerformance* which is responsible for calculating the resource usage. 
+
+**PerformanceWatcher** can be configured by using the **PerformanceWatcherConfiguration** class or via the lambda expression passed to a specialized constructor.
+
+Example of configuring the watcher via provided configuration class:
+```csharp
+var configuration = PerformanceWatcherConfiguration
+    .Create(delay: TimeSpan.FromMilliseconds(200))
+    .EnsureThat(usage => usage.Cpu < 30 && usage.Ram < 3000)
+    .Build();
+var performanceWatcher = PerformanceWatcher.Create("Performance watcher", configuration);
+
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddWatcher(performanceWatcher)
+    //Configure other watchers, hooks etc.
+```
+
+Example of adding the watcher directly to the **Warden** via one of the extension methods:
+```csharp
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddPerformanceWatcher(cfg =>
+    {
+        cfg.EnsureThat(usage => usage.Cpu < 30 && usage.Ram < 3000);
+    }, delay: TimeSpan.FromMilliseconds(200))
+    //Configure other watchers, hooks etc.
+```
+
+Please note that you may either use the lambda expression for configuring the watcher or pass the configuration instance directly. You may also configure the **hooks** by using another lambda expression available in the extension methods.
