@@ -19,7 +19,7 @@ Install-Package Warden.Integrations.SendGrid -Pre
 
 **SendGridIntegration** can be configured by using the **SendGridIntegrationConfiguration** class or via the lambda expression passed to a specialized constructor. 
 
-### Registration:
+### Initialization:
 
 In order to register and resolve **SendGridIntegration** make use of the available extension methods while configuring the **Warden**:
 
