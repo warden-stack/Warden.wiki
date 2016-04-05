@@ -7,7 +7,7 @@
  - **EnsureThat()** - predicate containing a received query result of type *IEnumerable<dynamic>* that has to be met in order to return a valid result.
  - **EnsureThatAsync()** - async  - predicate containing a received query result of type *IEnumerable<dynamic>* that has to be met in order to return a valid result
  - **WithConnectionProvider()** - provide a  custom *IMongoDbConnection* which is responsible for making a connection to the database. 
- - **WithDatabaseProvider()** - provide a  custom *IMongoDb* which is responsible for executing a query on a database. 
+ - **WithMongoDbProvider()** - provide a  custom *IMongoDb* which is responsible for executing a query on a database. 
 
 **MongoDbWatcher** can be configured by using the **MongoDbWatcherWatcherConfiguration** class or via the lambda expression passed to a specialized constructor. 
 
@@ -75,4 +75,4 @@ public interface IMongoDb
 }
 ```
 
-**IMongoDb** is responsible for executing the query on a database. It can be configured via the *WithDatabaseProvider()* method. By default it is based on the **[MongoDB Driver](https://docs.mongodb.org/ecosystem/drivers/csharp/)**.
+**IMongoDb** is responsible for executing the query on a database. It can be configured via the *WithMongoDbProvider()* method. By default it is based on the **[MongoDB Driver](https://docs.mongodb.org/ecosystem/drivers/csharp/)**.
