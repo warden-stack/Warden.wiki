@@ -1,6 +1,7 @@
 > Define "health checks" for your applications, resources and infrastructure. Keep your Warden on the watch.
 
-Warden uses the fluent configuration API to define a set of **[watchers](https://github.com/spetz/Warden/wiki/watcher)** that are responsible for performing a check (monitoring) on the selected resources. On top of that you may use the **[integrations](https://github.com/spetz/Warden/wiki/integration)** to connect to the external services and for example easily send an email.
+
+**Warden** uses the fluent configuration API to define a set of **[watchers](https://github.com/spetz/Warden/wiki/watcher)** that are responsible for performing a check (monitoring) on the selected resources. On top of that you may use the **[integrations](https://github.com/spetz/Warden/wiki/integration)** to connect to the external services and for example easily send an email.
  
 **Warden** can be used in any .NET application (Console, WPF, Web etc.), however, the most typical example would probably be some kind of background service (e.g. Windows Service) that works all the time, therefore, is able to monitor 24/7 the defined resources. 
 
