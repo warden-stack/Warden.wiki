@@ -1,4 +1,4 @@
-**Warden** instance is responsible for invoking it's specific hooks and all of the configured **[watchers](https://github.com/spetz/Warden/wiki/Watcher)** in an **iterations**.  **Iteration** is a single cycle during which all of the **watchers** are being executed, defined hooks will be invoked etc.  **Warden** is defined via the following interface:
+**Warden** instance is responsible for invoking its specific hooks and all of the configured **[watchers](https://github.com/spetz/Warden/wiki/Watcher)** in an **iterations**.  **Iteration** is a single cycle during which all of the **watchers** are being executed, defined hooks will be invoked etc.  **Warden** is defined via the following interface:
 ```csharp
 public interface IWarden
 {
