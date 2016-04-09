@@ -14,7 +14,7 @@ public interface IWarden
 
 ### Installation:
 
-Available as a [NuGet package](https://www.nuget.org/packages/Warden). 
+Available as a **[NuGet package](https://www.nuget.org/packages/Warden)**. 
 ```
 Install-Package Warden -Pre
 ```
