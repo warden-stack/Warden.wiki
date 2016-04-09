@@ -23,4 +23,4 @@ Install-Package Warden -Pre
 
 ### Examples
 
-Please browse the [source code](https://github.com/spetz/warden/tree/master/src), examples can be found under the _Warden.Examples_ namespace, such as the _Warden.Examples.Console_ or _Warden.Examples.WindowsService_. 
+Please browse the **[source code](https://github.com/spetz/warden/tree/master/src)**, examples can be found under the _Warden.Examples_ namespace, such as the _Warden.Examples.Console_ or _Warden.Examples.WindowsService_. 
