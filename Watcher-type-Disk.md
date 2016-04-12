@@ -73,6 +73,7 @@ public interface IDiskChecker
 
 **IDiskChecker** is responsible for making a connection to the database. It can be configured via the *WithDiskCheckerProvider()* method. By default it is based on the **System.IO**.
 
+
 ```csharp
 public class DiskCheck
 {
@@ -113,3 +114,5 @@ public class FileInfo
     public string Directory { get; }
 }
 ```
+
+**DiskCheck** is a custom type that holds the values related to performed watcher check.
