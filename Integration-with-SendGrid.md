@@ -16,6 +16,7 @@ Install-Package Warden.Integrations.SendGrid -Pre
  - **WithDefaultTemplateId()** - default template id of the transactional templatet
  - **WithDefaultTemplateParameters()** - default parameters of the transactional template. 
  - **WithHtmlBody()** - flag determining whether the message body should be of HTML type.
+ - **WithEmailSenderProvider()** - provide a custom IEmailSender which is responsible for the sending email messages.
 
 **SendGridIntegration** can be configured by using the **SendGridIntegrationConfiguration** class or via the lambda expression passed to a specialized constructor. 
 
@@ -41,3 +42,13 @@ var wardenConfiguration = WardenConfiguration
 
 You may either use the API key or credentials (username and password). The last required parameter is the default sender email address e.g. _noreply@system.com_.
 
+### Custom interfaces:
+```csharp
+public interface IEmailSender
+{
+    Task SendMessageAsync(string username, string password, SendGridMessage message);
+    Task SendMessageAsync(string apiKey, SendGridMessage message);
+}
+```
+
+**IEmailSender** is responsible for sending the email messages. It can be configured via the *WithEmailSenderProvider()* method. By default, it is based on the SendGrid Web instance.
