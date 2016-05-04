@@ -38,7 +38,7 @@ You may also provide the API key (which will set the X-Api-Key request header). 
 ```csharp
 var wardenConfiguration = WardenConfiguration
     .Create()
-    .IntegrateWithHttpApi("http://my-warden-web-panel-api.com")
+    .IntegrateWithHttpApi("http://my-warden-web-panel.com/api")
     .SetHooks((hooks, integrations) =>
     {
         .OnIterationCompletedAsync(iteration => integrations.HttpApi().PostIterationToWardenPanelAsync(iteration));
