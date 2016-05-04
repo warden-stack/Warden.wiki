@@ -1,0 +1,57 @@
+**HttpApiIntegration** can be used for making a POST request to the own/custom API or the Warden Web Panel via the provided helper methods. You may include any data while making the POST request and for example create your own webhooks that will be invoked under specific conditions.
+
+### Installation:
+
+Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Integrations.HttpApi)**. 
+```
+Install-Package Warden.Integrations.HttpApi -Pre
+```
+
+### Configuration:
+
+ - **WithTimeout()** - timeout of the HTTP request.
+ - **WithHeaders()** - collection of the HTTP request headers.
+ - **WithJsonSerializerSettings()** - custom JSON serializer settings of the Newtonsoft.Json library.
+ - **FailFast()** - default parameters of the transactional template. 
+ - **WithHttpServiceProvider()** - flag determining whether an exception should be thrown on if PostAsync() returns invalid reponse (false by default).
+
+**HttpApiIntegration** can be configured by using the **HttpApiIntegrationConfiguration** class or via the lambda expression passed to a specialized constructor. 
+
+### Initialization:
+
+In order to register and resolve **HttpApiIntegration** make use of the available extension methods while configuring the **Warden**:
+
+```csharp
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .IntegrateWithHttpApi("http://my-api.com")
+    .SetGlobalWatcherHooks((hooks, integrations) =>
+    {
+        hooks.OnStart(check => GlobalHookOnStart(check))
+             .OnFailure(result => integrations.HttpApi().PostAsync(new {failure = true}))
+    })
+    //Configure watchers, hooks etc..
+```
+
+You may also provide the API key (which will set the X-Api-Key request header). On top of that, you may set the organization id (created within the Warden Web Panel) and POST the iteration data directly to the Warden API:
+
+```csharp
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .IntegrateWithHttpApi("http://my-warden-web-panel-api.com")
+    .SetHooks((hooks, integrations) =>
+    {
+        .OnIterationCompletedAsync(iteration => integrations.HttpApi().PostIterationToWardenPanelAsync(iteration));
+    })
+    //Configure watchers, hooks etc..
+```
+
+### Custom interfaces:
+```csharp
+public interface IHttpService
+{
+   Task<IHttpResponse> ExecuteAsync(string baseUrl, IHttpRequest request, TimeSpan? timeout = null)
+}
+```
+
+**IHttpService** is responsible for making a POST request. It can be configured via the *WithHttpServiceProvider()* method. By default, it is based on the HttpClient instance.
