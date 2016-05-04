@@ -10,7 +10,7 @@ Install-Package Warden.Integrations.SendGrid -Pre
 
 ### Configuration:
 
- - **WithDefaultSubject()** - default subject of the email message
+ - **WithDefaultSubject()** - default subject of the email message.
  - **WithDefaultMessage()** - default body of the email message.
  - **WithDefaultReceivers()** - default receiver(s) email address(es).
  - **WithDefaultTemplateId()** - default template id of the transactional templatet
