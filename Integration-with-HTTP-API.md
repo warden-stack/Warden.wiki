@@ -41,7 +41,8 @@ var wardenConfiguration = WardenConfiguration
     .IntegrateWithHttpApi("http://my-warden-web-panel.com/api")
     .SetHooks((hooks, integrations) =>
     {
-        .OnIterationCompletedAsync(iteration => integrations.HttpApi().PostIterationToWardenPanelAsync(iteration));
+        .OnIterationCompletedAsync(iteration => integrations.HttpApi()
+                                   .PostIterationToWardenPanelAsync(iteration));
     })
     //Configure watchers, hooks etc..
 ```
