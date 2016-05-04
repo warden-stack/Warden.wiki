@@ -13,7 +13,7 @@ Install-Package Warden.Integrations.SendGrid -Pre
  - **WithDefaultSubject()** - default subject of the email message.
  - **WithDefaultMessage()** - default body of the email message.
  - **WithDefaultReceivers()** - default receiver(s) email address(es).
- - **WithDefaultTemplateId()** - default template id of the transactional templatet
+ - **WithDefaultTemplateId()** - default template id of the transactional template.
  - **WithDefaultTemplateParameters()** - default parameters of the transactional template. 
  - **WithHtmlBody()** - flag determining whether the message body should be of HTML type.
  - **WithEmailSenderProvider()** - provide a custom IEmailSender which is responsible for the sending email messages.
