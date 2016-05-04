@@ -11,7 +11,7 @@ Install-Package Warden.Integrations.HttpApi -Pre
 
  - **WithTimeout()** - timeout of the HTTP request.
  - **WithHeaders()** - collection of the HTTP request headers.
- - **WithJsonSerializerSettings()** - custom JSON serializer settings of the Newtonsoft.Json library.
+ - **WithJsonSerializerSettings()** - custom JSON serializer settings of the Newtonsoft.Json.
  - **FailFast()** - default parameters of the transactional template. 
  - **WithHttpServiceProvider()** - flag determining whether an exception should be thrown on if PostAsync() returns invalid reponse (false by default).
 
