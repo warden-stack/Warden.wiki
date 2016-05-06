@@ -4,7 +4,7 @@
 
 Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Watchers.MsSql)**. 
 ```
-Install-Package Warden.Watchers.MsSql -Pre
+Install-Package Warden.Watchers.MsSql
 ```
 
 ### Configuration:
