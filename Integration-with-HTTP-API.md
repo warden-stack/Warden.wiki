@@ -4,7 +4,7 @@
 
 Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Integrations.HttpApi)**. 
 ```
-Install-Package Warden.Integrations.HttpApi -Pre
+Install-Package Warden.Integrations.HttpApi
 ```
 
 ### Configuration:
