@@ -1,5 +1,6 @@
 **Watcher** is responsible for performing the check on the given resource (e.g. API or database). There are many different **watchers** such as:
 
+ - **[Disk](https://github.com/spetz/Warden/wiki/Watcher-type-Disk)**
  - **[MongoDB](https://github.com/spetz/Warden/wiki/Watcher-type-MongoDB)**
  - **[MSSQL](https://github.com/spetz/Warden/wiki/Watcher-type-MSSQL)**
  - **[Performance](https://github.com/spetz/Warden/wiki/Watcher-type-Performance)**
