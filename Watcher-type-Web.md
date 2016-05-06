@@ -4,7 +4,7 @@
 
 Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Watchers.Web)**. 
 ```
-Install-Package Warden.Watchers.Web -Pre
+Install-Package Warden.Watchers.Web
 ```
 
 ### Configuration:
