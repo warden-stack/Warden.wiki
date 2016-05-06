@@ -5,7 +5,7 @@ Both, standard email messages and transactional templates are supported. You may
 
 Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Integrations.SendGrid)**. 
 ```
-Install-Package Warden.Integrations.SendGrid -Pre
+Install-Package Warden.Integrations.SendGrid
 ```
 
 ### Configuration:
