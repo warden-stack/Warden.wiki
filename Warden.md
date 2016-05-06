@@ -2,12 +2,13 @@
 ```csharp
 public interface IWarden
 {
+    string Name { get; }
     Task StartAsync();
     Task PauseAsync();
     Task StopAsync();
 }
 ```
-
+ - **Name** - allows to identify which Warden has performed specific tasks. Might be especially useful for collecting the custom data or when using the **[Web Panel](https://github.com/spetz/Warden/wiki/Web-Panel)**. By default the name is: @Warden {HOSTNAME}.
  - **StartAsync()** - starts the Warden which includes e.g. running iterations in a loop (infinite by default, but it can be configured - both the interval which is 5 seconds by default and the total number of iterations).
  - **PauseAsync()** - pauses the Warden, until it is resumed again by *StartAsync()*. Does not reset the current iteration number (ordinal).
  - **StopAsync()** - stops the Warden, until it is resumed again by *StartAsync()*. Does reset the current iteration number (ordinal) back to 1.
@@ -16,7 +17,7 @@ public interface IWarden
 
 Available as a **[NuGet package](https://www.nuget.org/packages/Warden)**. 
 ```
-Install-Package Warden -Pre
+Install-Package Warden
 ```
 
 ### Configuration:
