@@ -4,7 +4,7 @@
 
 Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Watchers.Disk)**. 
 ```
-Install-Package Warden.Watchers.Disk -Pre
+Install-Package Warden.Watchers.Disk
 ```
 
 ### Configuration:
