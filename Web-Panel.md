@@ -20,10 +20,10 @@ The common usage of the **Web Panel** is the following:
 
 **Configuring Warden monitoring application:**
    * Install the [HTTP API integration](https://github.com/spetz/Warden/wiki/Integration-with-HTTP-API) to the Warden monitoring application (console, windows service etc.).
-   * Within the Warden application, invoke the the _IntegrateWithHttpApi()_ and set the following paramters (examples below): 
-      * API url: http://localhost:11223/api or https://panel.getwarden.net/api (for Warden Web Panel in cloud)
-      * API key: 0b8351f1-dc93-4137-90b9-e3a7d7e12054
-      * Organization id: SRsUBAKXwHGPXoFU/58wV8Dc+vIL+k2/fWF14VXPiuK
+   * Within the Warden application, invoke the _IntegrateWithHttpApi()_ and set the following parameters (examples below): 
+      * API URL: http://localhost:11223/api or https://panel.getwarden.net/api (for Warden Web Panel in cloud)
+      * API key: SRsUBAKXwHGPXoFU/58wV8Dc+vIL+k2/fWF14VXPiuK
+      * Organization id: 0b8351f1-dc93-4137-90b9-e3a7d7e12054
       * While configuring the _SetHooks()_ method use the available overload which provides the integrations parameter, and add the following code to the _OnIterationCompletedAsync()_, so it may look like this:
 ```csharp
 .SetHooks((hooks, integrations) =>
