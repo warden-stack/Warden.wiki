@@ -34,7 +34,7 @@ var wardenConfiguration = WardenConfiguration
 ```
 
 You may also provide the API key (which will set the X-Api-Key request header). On top of that, you may set the organization id (created within the Warden Web Panel) and POST the iteration data directly to the Warden API.
-Please note that you may either use the [Web Panel](https://github.com/spetz/Warden/wiki/Web-Panel) in [Azure](https://panel.getwarden.net/) cloud (https://panel.getwarden.net/api) or your own API e.g. http://localhost/api.
+Please note that you may either use the **[Web Panel](https://github.com/spetz/Warden/wiki/Web-Panel)** in **[Azure](https://panel.getwarden.net/)** cloud (https://panel.getwarden.net/api) or your own API e.g. http://localhost/api.
 
 ```csharp
 var wardenConfiguration = WardenConfiguration
