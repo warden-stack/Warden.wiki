@@ -28,7 +28,7 @@ var wardenConfiguration = WardenConfiguration
     .SetGlobalWatcherHooks((hooks, integrations) =>
     {
         hooks.OnStart(check => GlobalHookOnStart(check))
-             .OnFailure(result => integrations.HttpApi().PostAsync(new {failure = true}))
+             .OnFailureAsync(result => integrations.HttpApi().PostAsync(new {failure = true}))
     })
     //Configure watchers, hooks etc..
 ```
