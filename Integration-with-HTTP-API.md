@@ -39,7 +39,8 @@ Please note that you may either use the **[Web Panel](https://github.com/spetz/W
 ```csharp
 var wardenConfiguration = WardenConfiguration
     .Create()
-    .IntegrateWithHttpApi("https://panel.getwarden.net/api")
+    .IntegrateWithHttpApi("https://panel.getwarden.net/api", 
+                          "my-api-key", "my-organization-id")
     .SetHooks((hooks, integrations) =>
     {
         .OnIterationCompletedAsync(iteration => integrations.HttpApi()
