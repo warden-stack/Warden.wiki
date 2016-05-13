@@ -33,12 +33,13 @@ var wardenConfiguration = WardenConfiguration
     //Configure watchers, hooks etc..
 ```
 
-You may also provide the API key (which will set the X-Api-Key request header). On top of that, you may set the organization id (created within the Warden Web Panel) and POST the iteration data directly to the Warden API:
+You may also provide the API key (which will set the X-Api-Key request header). On top of that, you may set the organization id (created within the Warden Web Panel) and POST the iteration data directly to the Warden API.
+Please note that you may either use the [Web Panel](https://github.com/spetz/Warden/wiki/Web-Panel) in [Azure](https://panel.getwarden.net/) cloud (https://panel.getwarden.net/api) or your own API e.g. http://localhost/api.
 
 ```csharp
 var wardenConfiguration = WardenConfiguration
     .Create()
-    .IntegrateWithHttpApi("http://my-warden-web-panel.com/api")
+    .IntegrateWithHttpApi("https://panel.getwarden.net/api")
     .SetHooks((hooks, integrations) =>
     {
         .OnIterationCompletedAsync(iteration => integrations.HttpApi()
