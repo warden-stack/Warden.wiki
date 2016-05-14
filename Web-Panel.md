@@ -32,7 +32,7 @@ The common usage of the **Web Panel** is the following:
 .SetHooks((hooks, integrations) =>
 {
     hooks.OnIterationCompletedAsync(iteration => integrations.HttpApi()
-        .PostIterationToWardenPanelAsync(iteration));
+         .PostIterationToWardenPanelAsync(iteration));
 })
 ```
 
