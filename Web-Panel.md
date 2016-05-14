@@ -6,9 +6,12 @@ Its main purpose is to provide a user interface which allows the consumer of the
 The **Web Panel** can be found in the main **Warden** solution under the _Web_ directory. In order to run the web application, it is required to have installed the following tools:
 
 * ASP.NET 5
+* NPM
+* Bower
 * MongoDB
 
-The web application can be configured via the _config.json_ file (connection strings etc.).
+The web application can be configured via the _config.json_ file (connection strings etc.). 
+Run the required **gulp** tasks first, either by built-in **Task Runner Explorer** in **Visual Studio** or by running command <em>gulp</em> in the shell.
 
 The common usage of the **Web Panel** is the following:
 
