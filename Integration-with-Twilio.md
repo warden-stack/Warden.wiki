@@ -1,4 +1,4 @@
-**TwilioIntegration** can be used for sending the SMS using the **[Twilio(https://twilio.com)**.
+**TwilioIntegration** can be used for sending the SMS using the **[Twilio](https://twilio.com)**.
 The required parameters are Account SID with Auth token for the account authentication and the default sender phone number e.g. _+1111222333_.
 
 ### Installation:
