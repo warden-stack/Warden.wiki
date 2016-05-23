@@ -31,7 +31,7 @@ var wardenConfiguration = WardenConfiguration
     .SetGlobalWatcherHooks((hooks, integrations) =>
     {
         hooks.OnStart(check => GlobalHookOnStart(check))
-             .OnFailure(result => integrations.Twilio().SendSmsAsync()("Monitoring errors have occured."))
+             .OnFailure(result => integrations.Twilio().SendSmsAsync("Monitoring errors have occured."))
     })
     //Configure watchers, hooks etc..
 ```
