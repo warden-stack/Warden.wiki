@@ -3,6 +3,8 @@ Currently available **integrations**:
 
  - **[HTTP API](https://github.com/spetz/Warden/wiki/Integration-with-HTTP-API)**
  - **[SendGrid](https://github.com/spetz/Warden/wiki/Integration-with-SendGrid)**
+ - **[Slack](https://github.com/spetz/Warden/wiki/Integration-with-Slack)**
+ - **[Twilio](https://github.com/spetz/Warden/wiki/Integration-with-Twilio)**
 
 Integrations implement the following (marker) interface:
 
