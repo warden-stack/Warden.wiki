@@ -14,7 +14,7 @@ Install-Package Warden.Integrations.Slack
  - **WithDefaultUsername()** - default username that will send the message.
  - **WithTimeout()** - timeout of the HTTP request to the Slack API.
  - **FailFast()** - flag determining whether an exception should be thrown if _SendMessageAsync()_ returns invalid reponse (false by default).
- - **WithSlackServiceProvider()** -  custom provider for the ISlackService.
+ - **WithSlackServiceProvider()** -  custom provider for the _ISlackService_.
 
 **SlackIntegration** can be configured by using the **SlackIntegrationConfiguration** class or via the lambda expression passed to a specialized constructor. 
 
