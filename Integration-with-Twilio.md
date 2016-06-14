@@ -11,7 +11,7 @@ Install-Package Warden.Integrations.Twilio
 ### Configuration:
 
  - **WithDefaultMessage()** - default body of the SMS.
- - **WithDefaultReceivers()** - Default receiver(s) number(s).
+ - **WithDefaultReceivers()** - default receiver(s) number(s).
  - **WithTwilioServiceProvider()** - provide a custom ITwilioService which is responsible for the sending SMS.
 
 **TwilioIntegration** can be configured by using the **TwilioIntegrationConfiguration** class or via the lambda expression passed to a specialized constructor. 
