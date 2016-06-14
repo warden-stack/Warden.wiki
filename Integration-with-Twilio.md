@@ -1,4 +1,4 @@
-**TwilioIntegration** can be used for sending the SMS using the **[Twilio](https://twilio.com)**.
+**TwilioIntegration** can be used for sending the _SMS_ using the **[Twilio](https://twilio.com)**.
 The required parameters are Account SID with Auth token for the account authentication and the default sender phone number e.g. _+1111222333_.
 
 ### Installation:
@@ -12,7 +12,7 @@ Install-Package Warden.Integrations.Twilio
 
  - **WithDefaultMessage()** - default body of the SMS.
  - **WithDefaultReceivers()** - default receiver(s) number(s).
- - **WithTwilioServiceProvider()** - provide a custom ITwilioService which is responsible for the sending SMS.
+ - **WithTwilioServiceProvider()** - provide a custom _ITwilioService_ which is responsible for the sending _SMS_.
 
 **TwilioIntegration** can be configured by using the **TwilioIntegrationConfiguration** class or via the lambda expression passed to a specialized constructor. 
 
