@@ -1,4 +1,4 @@
-**SlackIntegration** can be used for sending messages to the slack *[Slack](https://slack.com)* using the webhook integration.
+**SlackIntegration** can be used for sending messages to the **[Slack](https://slack.com)** using the webhook integration.
 
 ### Installation:
 
