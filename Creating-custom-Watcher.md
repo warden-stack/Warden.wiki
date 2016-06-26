@@ -121,4 +121,6 @@ hooks.OnCompleted(result => Console.WriteLine(result.WatcherCheckResult.Descript
 
 **And that’s how easy it is to create your own watcher** – all of the official watchers, integrations and _Warden_ configuration options can be used along with the brand new process watcher.
 
+For more advanced stuff like creating your own extension methods so that you could e.g. invoke _AddProcessWatcher()_ while configuring the _Warden_, please browse the source code, for example the following [extensions](https://github.com/spetz/Warden/blob/master/src/Watchers/Warden.Watchers.Web/Extensions.cs) class.
+
 You can **download the source code** for this example by clicking **[here](http://piotrgankiewicz.com/wp-content/uploads/2016/05/ProcessWatcher.zip)**.
