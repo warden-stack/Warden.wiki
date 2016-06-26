@@ -1,3 +1,6 @@
+If you're looking how to **create your own [Watcher](https://github.com/spetz/Warden/wiki/Watcher)** that can be seamlessly used within the [Warden](https://github.com/spetz/Warden/wiki/Warden) instance, then you're in the right place. 
+**It's quite easy to do**, so let me guide you through the whole process, as described in my blog [post](http://piotrgankiewicz.com/2016/05/25/extending-warden-new-watcher).
+
 The one and only important thing is the **IWatcher** interface that provides a contract for all of the available watchers:
 
 ```csharp
