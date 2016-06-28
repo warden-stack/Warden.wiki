@@ -66,7 +66,7 @@ var wardenConfiguration = WardenConfiguration
 ```
 And the configuration via the lambda expression may look like this:
 ```csharp
-var Warden = Warden.Create(cfg =>
+var warden = WardenInstance.Create(cfg =>
 {
     cfg.AddWatcher(websiteWatcher)
        .AddWatcher(mssqlWatcher);
@@ -74,7 +74,7 @@ var Warden = Warden.Create(cfg =>
 ```
 Once the **Warden** has been configured, just start it, and it will do the rest.
 ```csharp
-await Warden.StartAsync();
+await warden.StartAsync();
 ```
 
 Please note that the **Warden** will never throw an exception. In order to get notified about the Warden specific exceptions, use the *OnError()* hook.
