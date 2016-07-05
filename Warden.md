@@ -27,8 +27,8 @@ Install-Package Warden
  - **AddWatcher()** - add watcher instance that will be executed once the Warden is runing.
  - **SetHooks()** - configure the hooks specific for the Warden.
  - **SetGlobalWatcherHooks()** - configure the common hooks specific for the watchers.
- - **SetIterationDelay()** - set the delay between the iterations that is of *TimeSpan* type.
- - **WithoutIterationDelay()** - sets the minimal *TimeSpan* value.
+ - **WithInterval()** - set the interval of *TimeSpan* type between the watcher checks within the iteration.
+ - **WithMinimalInterval()** - sets the minimal *TimeSpan* value for interval which is 1 ms.
  - **SetIterationsCount()** - if set to the specific number N, it will run only the N number iterations.
  - **RunOnlyOnce()** - run only single iteration.
  - **SetIterationProcessor()** - allows to provide a custom *IIterationProcessor*.
@@ -52,7 +52,7 @@ var wardenConfiguration = WardenConfiguration
         hooks.OnFailureAsync(result => WebsiteHookOnFailureAsync(result));
         hooks.OnSuccessAsync(result => WebsiteHookOnSuccessAsync(result));
         hooks.OnCompletedAsync(result => WebsiteHookOnCompletedAsync(result));
-    })
+    }, interval: TimeSpan.FromSeconds(3))
     .SetGlobalWatcherHooks(hooks =>
     {
         hooks.OnStart(check => GlobalHookOnStart(check));
@@ -61,7 +61,7 @@ var wardenConfiguration = WardenConfiguration
         hooks.OnCompleted(result => GlobalHookOnCompleted(result));
         hooks.OnError(exception => Logger.Error(exception));
     })
-    .SetIterationDelay(TimeSpan.FromMinutes(1))
+    .WithInterval(TimeSpan.FromMinutes(1))
     .Build();   
 ```
 And the configuration via the lambda expression may look like this:
