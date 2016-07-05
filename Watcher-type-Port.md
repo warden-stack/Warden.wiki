@@ -10,8 +10,8 @@ Install-Package Warden.Watchers.Port
 ### Configuration:
 
 - **WithTimeout()** - timeout after which the invalid result will be returned.
- - **EnsureThat()** - predicate containing a received *IHttpResponse* that has to be met in order to return a valid result.
- - **EnsureThatAsync()** - async predicate containing a received *IHttpResponse* that has to be met in order to return a valid result.
+- **EnsureThat()** - predicate containing a received *IHttpResponse* that has to be met in order to return a valid result.
+- **EnsureThatAsync()** - async predicate containing a received *IHttpResponse* that has to be met in order to return a valid result.
 - **WithDnsResolver()** - provide a  custom *IDnsResolver* which is responsible for resolving the DNS. 
 - **WithTcpClientProvider()** - provide a  custom *ITcpClient* which is responsible for handling the TCP connection.
  
