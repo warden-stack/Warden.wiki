@@ -26,7 +26,7 @@ var processWatcher = ProcessWatcher.Create("Process watcher", configuration);
 
 var wardenConfiguration = WardenConfiguration
     .Create()
-    .AddWatcher(processWatcher )
+    .AddWatcher(processWatcher)
     //Configure other watchers, hooks etc.
 ```
 
