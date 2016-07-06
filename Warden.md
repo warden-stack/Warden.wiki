@@ -9,7 +9,7 @@ public interface IWarden
 }
 ```
  - **Name** - allows to identify which **Warden** has performed specific tasks. Might be useful for collecting the custom data or when using the **[Web Panel](https://github.com/spetz/Warden/wiki/Web-Panel)**. The default name has the following format: @Warden {HOSTNAME}.
- - **StartAsync()** - starts the Warden which includes e.g. running iterations in a loop (infinite by default, but it can be configured - both the interval which is 5 seconds by default and the total number of iterations).
+ - **StartAsync()** - starts the Warden which includes e.g. running iterations in a loop (infinite by default, but it can be configured - both the [interval](https://github.com/warden-stack/Warden/wiki/Interval) which is 5 seconds by default and the total number of iterations).
  - **PauseAsync()** - pauses the Warden, until it is resumed again by *StartAsync()*. Does not reset the current iteration number (ordinal).
  - **StopAsync()** - stops the Warden, until it is resumed again by *StartAsync()*. Does reset the current iteration number (ordinal) back to 1.
 
@@ -27,8 +27,8 @@ Install-Package Warden
  - **AddWatcher()** - add watcher instance that will be executed once the Warden is runing.
  - **SetHooks()** - configure the hooks specific for the Warden.
  - **SetGlobalWatcherHooks()** - configure the common hooks specific for the watchers.
- - **WithInterval()** - set the interval of *TimeSpan* type between the watcher checks within the iteration.
- - **WithMinimalInterval()** - sets the minimal *TimeSpan* value for interval which is 1 ms.
+ - **WithInterval()** - set the [interval](https://github.com/warden-stack/Warden/wiki/Interval) of *TimeSpan* type between the watcher checks within the iteration.
+ - **WithMinimalInterval()** - set the minimal *TimeSpan* value for [interval](https://github.com/warden-stack/Warden/wiki/Interval) which is 1 ms.
  - **SetIterationsCount()** - if set to the specific number N, it will run only the N number iterations.
  - **RunOnlyOnce()** - run only single iteration.
  - **SetIterationProcessor()** - allows to provide a custom *IIterationProcessor*.
