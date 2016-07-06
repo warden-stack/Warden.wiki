@@ -15,3 +15,19 @@ Please consider the following example:
 
 The **iteration** cycle will take 5 seconds to complete, due to the *MSSQL Watcher* having the longest interval. As a result of an **iteration**, you may expect 25 checks (25 * 200 ms) for the *Web Watcher*, 10 checks (10 * 500 ms) for the 
 *Port Watcher* and a single check for the *MSSQL Watcher*.
+
+Example of configuring the interval via the generic *AddWatcher()* method:
+```csharp
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddWatcher(watcher, interval: TimeSpan.FromMilliseconds(500)
+    //Configure other watchers, hooks etc.
+```
+
+Example of configuring the interval via one of the available extension methods:
+```csharp
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .AddWebWatcher("http://httpstat.us/200", interval: TimeSpan.FromMilliseconds(1000))
+    //Configure other watchers, hooks etc.
+```
