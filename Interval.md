@@ -28,6 +28,6 @@ Example of configuring the interval via one of the available extension methods:
 ```csharp
 var wardenConfiguration = WardenConfiguration
     .Create()
-    .AddWebWatcher("http://httpstat.us/200", interval: TimeSpan.FromMilliseconds(1000))
+    .AddWebWatcher("http://httpstat.us/200", interval: TimeSpan.FromMilliseconds(500))
     //Configure other watchers, hooks etc.
 ```
