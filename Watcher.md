@@ -69,7 +69,7 @@ In order to learn more about configuring the hooks, please navigate to the **[ho
 
 ### Intervals:
 
-Interval defines the period after which the **Watcher** will invoke the *ExecuteAsync()* method. To find out more about configuring the **intervals** please refer to this **[article](https://github.com/warden-stack/Warden/wiki/Interval)**.
+**Interval** defines the period after which the **Watcher** will invoke the *ExecuteAsync()* method. To find out more about configuring the **intervals** please refer to this **[article](https://github.com/warden-stack/Warden/wiki/Interval)**.
 
 ### Reusing watchers:
 
