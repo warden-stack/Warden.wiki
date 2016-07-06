@@ -57,7 +57,8 @@ var wardenConfiguration = WardenConfiguration
         {
             ["Authorization"] = "Token MyBase64EncodedString",
         }), 
-        cfg => cfg.EnsureThat(response => response.Headers.Any())
+        cfg => cfg.EnsureThat(response => response.Headers.Any()),
+        interval: TimeSpan.FromMilliseconds(500)
     )
     //Configure other watchers, hooks etc.
 ```
