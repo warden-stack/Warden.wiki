@@ -66,6 +66,10 @@ Please note that you may either use the lambda expression for configuring the wa
 
 In order to learn more about configuring the hooks, please navigate to the **[hooks](https://github.com/spetz/warden/wiki/Hooks)** page. Hooks (callbacks) are a quite useful pattern, that will allow you to intercept all of the required events and data.  **Configuring the hooks for the watcher is done via the Warden instance**.
 
+### Intervals:
+
+Interval defines the period after which the **Watcher** will invoke the *ExecuteAsync()* method. To find out more about configuring the **intervals** please refer to this ****[article](https://github.com/warden-stack/Warden/wiki/Interval)**.
+
 ### Reusing watchers:
 
 Even though it is not possible to configure a single watcher in a way that it behaves differently depending on some specific rules or does multiple checks at once (e.g. the single instance of a WebWatcher that would ping 10 different websites), it is recommended to create a multiple instances of the same watcher type, and then add all of them to the Warden instance to achieve such goal. **For example, you can create 10 different instances (configured independently) of the WebWatcher, that will perform different tasks.**
