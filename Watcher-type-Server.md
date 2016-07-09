@@ -75,6 +75,7 @@ public class ConnectionInfo
     public string Hostname { get; }
     public IPAddress IpAddress { get; }
     public int Port { get; }
+    public bool PortOpened { get; }
     public IPStatus PingStatus { get; }
     public string PingStatusMessage { get; }
 }
