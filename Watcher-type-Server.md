@@ -1,4 +1,4 @@
-**ServerWatcher** can be used for port monitoring.
+**ServerWatcher** can be used for monitoring server availability including opened ports (if specified).
 
 ### Installation:
 
