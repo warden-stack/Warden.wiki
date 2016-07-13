@@ -31,6 +31,7 @@ private static async Task OnIterationCompletedMsSqlAsync(IWardenIteration warden
 
 Database schema for storing *IWardenIteration*:
 
+```
 CREATE TABLE WardenIterations
 (
 	Id bigint primary key identity not null,
@@ -75,5 +76,6 @@ CREATE TABLE Exceptions
 	foreign key (WardenCheckResult_Id) references WardenCheckResults(Id),
 	foreign key (ParentException_Id) references Exceptions(Id)
 )
+```
 
 More info coming soon.
