@@ -1,4 +1,4 @@
-**MsSqlIntegration** can be used for querying or saving data using the MS SQL database.
+**MsSqlIntegration** can be used for querying or saving the data using the MS SQL database. 
 
 ### Installation:
 
@@ -7,9 +7,37 @@ Available as a **[NuGet package](https://www.nuget.org/packages/Warden.Integrati
 Install-Package Warden.Integrations.MsSql
 ```
 
+### Configuration:
+
+- **WithCommand()** - Sets the SQL command and its parameters (optional).
+- **WithCommandTimeout()** - Sets the timeout for the SQL command execution.
+- **WithQuery()** - Sets the SQL query and its parameters (optional).
+- **WithQueryTimeout()** -  Sets the timeout for the SQL query execution.
+- **WithConnectionProvider()** - Sets the custom provider for the IDbConnection.
+- **WithMsSqlServiceProvider()** - Sets the custom provider for the IMsSqlService.
+
+
+
 ### Initialization:
 
-In order to register and resolve **SlackIntegration** make use of the available extension methods while configuring the **Warden**:
+In order to register and resolve **MsSqlIntegration** make use of the available extension methods while configuring the **Warden**:
+
+```csharp
+var wardenConfiguration = WardenConfiguration
+    .Create()
+    .IntegrateWithMsSql(@"Data Source=.\sqlexpress;Initial Catalog=MyDatabase;Integrated Security=True")
+    .SetHooks((hooks, integrations) =>
+    {
+        hooks.OnIterationCompletedAsync(iteration => integrations.MsSql()
+             .QueryAsync<User>("select * from users where id = @id", 
+                               new Dictionary<string, object> {["id"] = 1})
+             .ExecuteAsync("insert into messages values(@message)",
+                            new Dictionary<string, object> {["message"] = "Iteration completed"})
+    })
+    //Configure watchers, hooks etc..
+```
+
+Besides the generic methods for executing the custom SQL commands, this integration also provides the built-in function *SaveIterationAsync()* to store the *IWardenIteration* object based on the table schema listed below.
 
 ```csharp
 var wardenConfiguration = WardenConfiguration
@@ -78,4 +106,16 @@ CREATE TABLE Exceptions
 )
 ```
 
-More info coming soon.
+### Custom interfaces:
+```csharp
+public interface IMsSqlService
+{
+    Task<IEnumerable<T>> QueryAsync<T>(IDbConnection connection, string query,
+            IDictionary<string, object> parameters, TimeSpan? timeout = null);
+
+    Task<int> ExecuteAsync(IDbConnection connection, string command,
+            IDictionary<string, object> parameters, TimeSpan? timeout = null);
+}
+```
+
+**IMsSqlService** is responsible for both executing the query and command on a database. It can be configured via the *WithMsSqlServiceProvider()* method. By default it is based on the **[Dapper](https://github.com/StackExchange/dapper-dot-net)**.
