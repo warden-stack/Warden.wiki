@@ -28,13 +28,18 @@ var wardenConfiguration = WardenConfiguration
     .IntegrateWithMsSql(@"Data Source=.\sqlexpress;Initial Catalog=MyDatabase;Integrated Security=True")
     .SetHooks((hooks, integrations) =>
     {
-        hooks.OnIterationCompletedAsync(iteration => integrations.MsSql()
-             .QueryAsync<User>("select * from users where id = @id", 
-                               new Dictionary<string, object> {["id"] = 1})
-             .ExecuteAsync("insert into messages values(@message)",
-                            new Dictionary<string, object> {["message"] = "Iteration completed"})
+	hooks.OnIterationCompletedAsync(iteration => integrations.MsSql()
+     	     .QueryAsync<int>("select * from users where id = @id", GetSqlQueryParams()))
+     	     .OnIterationCompletedAsync(iteration => integrations.MsSql()
+     	     .ExecuteAsync("insert into messages values(@message)", GetSqlCommandParams()));
     })
     //Configure watchers, hooks etc..
+
+private static IDictionary<string, object> GetSqlQueryParams()
+    => new Dictionary<string, object> {["id"] = 1};
+
+private static IDictionary<string, object> GetSqlCommandParams()
+    => new Dictionary<string, object> {["message"] = "Iteration completed"};
 ```
 
 Besides the generic methods for executing the custom SQL commands, this integration also provides the built-in function *SaveIterationAsync()* to store the *IWardenIteration* object based on the table schema listed below.
