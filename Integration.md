@@ -2,6 +2,7 @@
 Currently available **integrations**:
 
  - **[HTTP API](https://github.com/spetz/Warden/wiki/Integration-with-HTTP-API)**
+ - **[MS SQL](https://github.com/spetz/Warden/wiki/Integration-with-MSSQL)**
  - **[SendGrid](https://github.com/spetz/Warden/wiki/Integration-with-SendGrid)**
  - **[Slack](https://github.com/spetz/Warden/wiki/Integration-with-Slack)**
  - **[Twilio](https://github.com/spetz/Warden/wiki/Integration-with-Twilio)**
