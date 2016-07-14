@@ -13,8 +13,8 @@ Install-Package Warden.Integrations.MsSql
 - **WithCommandTimeout()** - Sets the timeout for the SQL command execution.
 - **WithQuery()** - Sets the SQL query and its parameters (optional).
 - **WithQueryTimeout()** -  Sets the timeout for the SQL query execution.
-- **WithConnectionProvider()** - Sets the custom provider for the IDbConnection.
-- **WithMsSqlServiceProvider()** - Sets the custom provider for the IMsSqlService.
+- **WithConnectionProvider()** - Sets the custom provider for the *IDbConnection*.
+- **WithMsSqlServiceProvider()** - Sets the custom provider for the *IMsSqlService*.
 
 
 
