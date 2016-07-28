@@ -1,4 +1,4 @@
-**CachetIntegration** is designed to work with the **[Cachet](https://Cachet.com)** API in order to provide the beautiful status pages based on the data collected from the **[watchers](https://github.com/warden-stack/Warden/wiki/Watcher)**.
+**CachetIntegration** is designed to work with the **[Cachet](https://Cachet.com)** API in order to provide the beautiful [status pages](https://demo.cachethq.io) based on the data collected from the **[watchers](https://github.com/warden-stack/Warden/wiki/Watcher)**.
 
 ### Installation:
 
