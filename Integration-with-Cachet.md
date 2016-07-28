@@ -38,10 +38,10 @@ var wardenConfiguration = WardenConfiguration
     })
     //Configure watchers, hooks etc..
 
-    private static async Task OnIterationCompletedCachetAsync(IWardenIteration wardenIteration,
+    private static async Task OnIterationCompletedCachetAsync(IWardenIteration iteration,
         CachetIntegration cachet)
     {
-        await cachet.SaveIterationAsync(wardenIteration);
+        await cachet.SaveIterationAsync(iteration);
     }
 ```
 
