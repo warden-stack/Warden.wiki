@@ -52,22 +52,25 @@ public interface ICachetService
     Task<Component> GetComponentAsync(int id);
     Task<Component> GetComponentAsync(string name);
     Task<IEnumerable<Component>> GetComponentsAsync(string name);
+
     Task<Component> CreateComponentAsync(string name, int status, string description = null,
-            string link = null, int order = 0, int groupId = 0, bool enabled = true,
-            bool createEvenIfNameIsAlreadyInUse = false);
+        string link = null, int order = 0, int groupId = 0, bool enabled = true,
+        bool createEvenIfNameIsAlreadyInUse = false);
 
     Task<Component> UpdateComponentAsync(int id, string name = null, int status = 1,
-            string link = null, int order = 0, int groupId = 0, bool enabled = true);
+        string link = null, int order = 0, int groupId = 0, bool enabled = true);
+
     Task<bool> DeleteComponentAsync(int id)
 
     Task<IEnumerable<Incident>> GetIncidentsAsync(int componentId);
+
     Task<Incident> CreateIncidentAsync(string name, string message, int status, int visible = 1,
-            int componentId = 0, int componentStatus = 1, bool notify = false,
-            DateTime? createdAt = null, string template = null, params string[] vars);
+        int componentId = 0, int componentStatus = 1, bool notify = false,
+        DateTime? createdAt = null, string template = null, params string[] vars);
 
     Task<Incident> UpdateIncidentAsync(int id, string name = null, string message = null,
-            int status = 1, int visible = 1, int componentId = 0, int componentStatus = 1,
-            bool notify = false);
+        int status = 1, int visible = 1, int componentId = 0, int componentStatus = 1,
+        bool notify = false);
 
     Task<bool> DeleteIncidentAsync(int id);
 }
