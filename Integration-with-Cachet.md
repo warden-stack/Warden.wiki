@@ -41,7 +41,7 @@ var wardenConfiguration = WardenConfiguration
     private static async Task OnIterationCompletedCachetAsync(IWardenIteration iteration,
         CachetIntegration cachet)
     {
-        await cachet.SaveIterationAsync(iteration);
+        await cachet.SaveIterationAsync(iteration, notify: true);
     }
 ```
 
