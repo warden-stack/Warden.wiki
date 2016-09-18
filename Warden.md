@@ -31,8 +31,8 @@ Install-Package Warden
  - **WithMinimalInterval()** - set the minimal *TimeSpan* value for **[interval](https://github.com/warden-stack/Warden/wiki/Interval)** which is 1 ms.
  - **SetIterationsCount()** - if set to the specific number N, it will run only the N number iterations.
  - **RunOnlyOnce()** - run only single iteration.
- - **WithConsoleLogger()** - use the built-in _Console Logger_.
- - **SetLogger()** - allows to provide a custom *IWardenLogger*.
+ - **WithConsoleLogger()** - use the built-in *Console Logger*.
+ - **SetLogger()** - allows to provide a custom [Logger](https://github.com/warden-stack/Warden/wiki/Logger).
  - **SetIterationProcessor()** - allows to provide a custom *IIterationProcessor*.
  - **SetCustomDateTimeProvider()** - allows to configure a custom provider for the *DateTime* (UTC by default).
 
