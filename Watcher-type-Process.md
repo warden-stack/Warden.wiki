@@ -1,4 +1,4 @@
-**ProcessWatcher** can be used for process monitoring.
+**ProcessWatcher** can be used for process monitoring also including the remote machines.
 
 ### Installation:
 
@@ -19,7 +19,7 @@ Install-Package Warden.Watchers.Process
 Example of configuring the watcher via provided configuration class:
 ```csharp
 var configuration = ProcessWatcherConfiguration
-    .Create("mongod")
+    .Create("mongod", machineName: "MyRemoteMachine")
     .EnsureThat(process => process.Id == 1000)
     .Build();
 var processWatcher = ProcessWatcher.Create("Process watcher", configuration);
@@ -63,6 +63,7 @@ public class ProcessInfo
 {
     public int Id { get; }
     public string Name { get; }
+    public string Machine { get; set; }
     public bool Exists { get; }
     public bool Responding{ get; }
 }
