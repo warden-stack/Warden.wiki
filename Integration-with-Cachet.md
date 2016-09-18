@@ -49,7 +49,7 @@ var wardenConfiguration = WardenConfiguration
 ```csharp
 public interface ICachetService
 {
-    Task<Component> GetComponentAsync(int id);
+    Task<Component> GetComponentAsync(int id, int groupId);
     Task<Component> GetComponentAsync(string name);
     Task<IEnumerable<Component>> GetComponentsAsync(string name);
 
