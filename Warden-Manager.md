@@ -8,8 +8,8 @@ public interface IWardenManager
 }
 ```
 
- - **StartAsync()** - start the Warden Manager using the underlying _IWarden_ instance.
- - **PauseAsync()** - stop the Warden Manager including the underlying _IWarden_ instance.
+ - **StartAsync()** - start the _Manager_ using the underlying _IWarden_ instance.
+ - **PauseAsync()** - stop the _Manager_ including the underlying _IWarden_ instance.
 
 The **WardenManager** can be used for example for the remote controlling of the [Warden](https://github.com/warden-stack/Warden/wiki/Warden) by using the service bus or any other mechanism for sending the commands. 
 
@@ -68,4 +68,5 @@ var wardenManager = WardenManager.Create(warden, cfg =>
 ```
 
 The complete examples using the _MSMQ_ service bus and the [Rebus](https://github.com/rebus-org/Rebus) library can be found in the solution under the [examples](https://github.com/warden-stack/Warden/tree/master/src/Examples) directory. 
+In order to run them, make sure you've enabled the _MSMQ_ and run the _Warden.Examples.CommandsAndEvents.Manager_ application first in order to create a queue that will be used by the _Warden.Examples.CommandsAndEvents.App_.
 
