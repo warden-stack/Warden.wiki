@@ -1,4 +1,4 @@
-**PerformanceWatcher** can be used for CPU and RAM monitoring.
+**PerformanceWatcher** can be used for CPU and RAM monitoring. Accepts optional parameter *machineName* to work with the remote host.
 
 ### Installation:
 
