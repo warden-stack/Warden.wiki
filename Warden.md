@@ -12,6 +12,7 @@ public interface IWarden
  - **StartAsync()** - starts the Warden which includes e.g. running iterations in a loop (infinite by default, but it can be configured - both the **[interval](https://github.com/warden-stack/Warden/wiki/Interval)** which is 5 seconds by default and the total number of iterations).
  - **PauseAsync()** - pauses the Warden, until it is resumed again by *StartAsync()*. Does not reset the current iteration number (ordinal).
  - **StopAsync()** - stops the Warden, until it is resumed again by *StartAsync()*. Does reset the current iteration number (ordinal) back to 1.
+ - **Reconfigure()** - reconfigures the Warden based on the currently used configuration.
 
 ### Installation:
 
@@ -81,6 +82,16 @@ await warden.StartAsync();
 ```
 
 Please note that the **Warden** will never throw an exception. In order to get notified about the Warden specific exceptions, use the *OnError()* hook.
+
+### Reconfiguration:
+
+In order to reconfigure the already existing **Warden** instance, please make use of the available method **Reconfigure()** which exposes the fluent builder via **Action** lambda expression, that will update the already existing configuration dynamically. From now on you can also remove the previously added watchers, for example like this:
+
+```csharp
+var warden = WardenInstance.Create(configuration);
+warden.Reconfigure(cfg => cfg.AddWatcher(watcherInstance)
+                             .RemoveWatcher("my-watcher"));
+```
 
 ### Iteration processor:
 ```csharp
