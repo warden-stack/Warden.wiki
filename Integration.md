@@ -1,11 +1,14 @@
 **Integration** is an external service configured to work with the **Warden**. For example, you might want to send an email, message on a Slack or Skype etc. - that's where the integrations may come in handy.
 Currently available **integrations**:
 
- - **[HTTP API](https://github.com/spetz/Warden/wiki/Integration-with-HTTP-API)**
- - **[MS SQL](https://github.com/spetz/Warden/wiki/Integration-with-MSSQL)**
- - **[SendGrid](https://github.com/spetz/Warden/wiki/Integration-with-SendGrid)**
- - **[Slack](https://github.com/spetz/Warden/wiki/Integration-with-Slack)**
- - **[Twilio](https://github.com/spetz/Warden/wiki/Integration-with-Twilio)**
+
+ - **[Cachet](https://github.com/warden-stack/Warden.Integrations.Cachet)**
+ - **[HTTP API](https://github.com/warden-stack/Warden.Integrations.HttpApi)**
+ - **[MS SQL](https://github.com/warden-stack/Warden.Integrations.MsSql)**
+ - **[SendGrid](https://github.com/warden-stack/Warden.Integrations.SendGrid)**
+ - **[Slack](https://github.com/warden-stack/Warden.Integrations.Slack)**
+ - **[SMTP](https://github.com/warden-stack/Warden.Integrations.Smtp)**
+ - **[Twilio](https://github.com/warden-stack/Warden.Integrations.Twilio)**
 
 Integrations implement the following (marker) interface:
 
