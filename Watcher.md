@@ -1,13 +1,13 @@
 **Watcher** is responsible for performing the check on the given resource (e.g. API or database). There are many different **watchers** such as:
 
- - **[Disk](https://github.com/spetz/Warden/wiki/Watcher-type-Disk)**
- - **[MongoDB](https://github.com/spetz/Warden/wiki/Watcher-type-MongoDB)**
- - **[MSSQL](https://github.com/spetz/Warden/wiki/Watcher-type-MSSQL)**
- - **[Performance](https://github.com/spetz/Warden/wiki/Watcher-type-Performance)**
- - **[Port](https://github.com/spetz/Warden/wiki/Watcher-type-Port)**
- - **[Process](https://github.com/spetz/Warden/wiki/Watcher-type-Process)**
- - **[Redis](https://github.com/spetz/Warden/wiki/Watcher-type-Redis)**
- - **[Web](https://github.com/spetz/Warden/wiki/Watcher-type-Web)**
+ - **[Disk](https://github.com/warden-stack/Warden.Watchers.Disk)**
+ - **[MongoDB](https://github.com/warden-stack/Warden.Watchers.MongoDb)**
+ - **[MSSQL](https://github.com/warden-stack/Warden.Watchers.MsSql)**
+ - **[Performance](https://github.com/warden-stack/Warden.Watchers.Performance)**
+ - **[Process](https://github.com/warden-stack/Warden.Watchers.Process)**
+ - **[Redis](https://github.com/warden-stack/Warden.Watchers.Redis)**
+ - **[Server](https://github.com/warden-stack/Warden.Watchers.Server)**
+ - **[Web](https://github.com/warden-stack/Warden.Watchers.MsSql)**
 
 And each one of them does implement the same interface:
 
@@ -74,4 +74,3 @@ In order to learn more about configuring the hooks, please navigate to the **[ho
 ### Reusing watchers:
 
 Even though it is not possible to configure a single watcher in a way that it behaves differently depending on some specific rules or does multiple checks at once (e.g. the single instance of a WebWatcher that would ping 10 different websites), it is recommended to create a multiple instances of the same watcher type, and then add all of them to the Warden instance to achieve such goal. **For example, you can create 10 different instances (configured independently) of the WebWatcher, that will perform different tasks.**
- 
